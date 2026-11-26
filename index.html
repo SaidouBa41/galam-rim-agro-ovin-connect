@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIM AgroOvin Connect</title>
+<meta name="description" content="RIM AgroOvin Connect : marché de moutons, annuaire des professionnels de l’élevage et services pour les éleveurs du Guidimakha.">
+<meta property="og:title" content="RIM AgroOvin Connect">
+<meta property="og:description" content="Élever aujourd’hui, nourrir demain. Annonces, professionnels et services pour la filière ovine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saidouba41.github.io/rim-agro-ovin-connect/">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<link rel="stylesheet" href="css/portail.css">
+</head>
+<body>
+<header>
+  <!-- LOGO DU SITE : remplacer plus tard par le logo officiel -->
+  <div><div class="brand">🐑 RIM AgroOvin Connect</div><div class="tagline">Élever aujourd’hui, nourrir demain</div></div>
+  <span>V26 · Navigation latérale mobile</span>
+</header>
+<main>
+  <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mainNavigation">☰ Menu</button>
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <nav class="main-nav" id="mainNavigation" aria-label="Navigation principale">
+    <button type="button" data-view="home" aria-current="page">🏠 Accueil</button>
+    <button type="button" data-view="market">🛒 Marketplace</button>
+    <button type="button" data-view="directory">👥 Annuaire</button>
+    <button type="button" data-view="services">🧰 Services</button>
+    <button type="button" data-view="messages">💬 Messagerie</button>
+    <button type="button" data-view="account">👤 Mon espace</button>
+    <a class="space-link" href="html/client.html">🛍️ Espace client</a>
+    <a class="space-link" href="html/equipe.html">🔐 Espace équipe</a>
+  </nav>
+  <!-- IMAGE PRINCIPALE - ACCUEIL : ajouter une image de couverture ultérieurement -->
+  <section class="hero"><div class="hero-copy"><span class="hero-kicker">LE MARCHÉ AGROPASTORAL, EN UN SEUL ESPACE</span><h1>Connectons les acteurs<br>du monde agropastoral.</h1><p>Découvrez des annonces, trouvez des produits et rapprochez-vous des éleveurs, agriculteurs et fournisseurs partout en Mauritanie.</p><div class="hero-actions"><a class="hero-link primary" href="#marketplacePublic">Explorer les annonces</a><a class="hero-link outline" href="#authCards">Rejoindre la plateforme</a></div></div><div class="hero-symbol" aria-hidden="true">🐑<span>🌿</span></div></section>
+
+  <section id="marketplacePublic" class="card">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">Marketplace</h2><p class="small">Découvrez les annonces agropastorales disponibles en Mauritanie.</p></div><button class="secondary" id="refreshMarketBtn">Actualiser</button></div>
+    <div class="market-controls">
+      <input id="marketSearch" type="search" placeholder="Rechercher une annonce..." aria-label="Rechercher une annonce">
+      <select id="marketCategory"><option value="">Toutes les catégories</option><option>Ovins</option><option>Aliments &amp; Fourrage</option><option>Légumes &amp; Fruits</option><option>Produits agricoles</option><option>Matériel &amp; Intrants</option></select>
+      <input id="marketCity" type="search" placeholder="Ville / localité" aria-label="Filtrer par ville">
+    </div>
+    <div id="marketListings"><p class="small">Chargement des annonces...</p></div>
+    <div id="marketStatus" class="status"></div>
+  </section>
+
+  <section id="myFavorites" class="card"><div class="market-head"><div><h2 style="margin-bottom:5px">❤️ Mes favoris</h2><p class="small">Retrouvez les annonces enregistrées pour les consulter plus tard. Les favoris sont conservés sur cet appareil.</p></div><button class="secondary" id="showAllFavoritesBtn">Voir toutes les annonces</button></div><div id="favoriteListings"><p class="favorites-empty">Aucune annonce enregistrée pour le moment.</p></div></section>
+
+  <section id="professionalDirectory" class="card">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">Annuaire agropastoral</h2><p class="small">Retrouvez les vendeurs et acteurs actuellement présents sur RIM AgroOvin Connect.</p></div><button class="secondary" id="refreshDirectoryBtn">Actualiser</button></div>
+    <p class="directory-intro">Un répertoire indépendant des annonces : trouvez des éleveurs, vétérinaires, fournisseurs, agriculteurs et prestataires de services en Mauritanie.</p>
+    <div class="directory-form">
+      <h3>Inscrire mon activité professionnelle</h3>
+      <p class="small">La demande est réservée aux membres connectés. Votre fiche sera publiée après vérification par l’équipe RIM AgroOvin.</p>
+      <div id="directoryLoginHint" class="notice">Connectez-vous à votre compte pour soumettre une fiche professionnelle.</div>
+      <form id="professionalForm" class="hidden">
+        <label>Nom complet / Nom de l’établissement</label><input id="proFullName" maxlength="120" required>
+        <label>Profession / Type d’activité</label>
+        <select id="proType" required>
+          <option value="">Choisir une activité</option><option>Éleveur</option><option>Vétérinaire</option><option>Fournisseur d’aliments & fourrage</option><option>Agriculteur</option><option>Prestataire de services</option><option>Commerçant de bétail</option><option>Technicien agricole</option><option>Autre professionnel</option>
+        </select>
+        <label>Description de l’activité</label><textarea id="proDescription" maxlength="1200" placeholder="Présentez vos services, produits ou spécialités..."></textarea>
+        <div class="grid"><div><label>Téléphone</label><input id="proPhone" type="tel" maxlength="30" required></div><div><label>WhatsApp (facultatif)</label><input id="proWhatsapp" type="tel" maxlength="30"></div></div>
+        <div class="grid"><div><label>Ville / Localité</label><input id="proCity" maxlength="100" required></div><div><label>Adresse / Zone d’intervention</label><input id="proAddress" maxlength="180"></div></div>
+        <button type="submit">Soumettre ma fiche</button>
+      </form>
+      <div id="professionalFormStatus" class="status"></div>
+    </div>
+    <div class="directory-controls"><input id="directorySearch" type="search" placeholder="Rechercher un nom, métier ou service"><select id="directoryCategory"><option value="">Toutes les activités</option><option>Éleveur</option><option>Vétérinaire</option><option>Fournisseur d’aliments & fourrage</option><option>Agriculteur</option><option>Prestataire de services</option><option>Commerçant de bétail</option><option>Technicien agricole</option><option>Autre professionnel</option></select><input id="directoryCity" type="search" placeholder="Ville / localité"></div>
+    <div id="directoryCards"><p class="small">Chargement de l’annuaire...</p></div><div id="directoryStatus" class="status"></div>
+  </section>
+
+  <section class="card" id="serviceRequests">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">Demandes de services & prestations</h2><p class="small">Trouvez une aide professionnelle ou publiez un besoin pour votre élevage ou votre activité agricole.</p></div><button class="secondary" id="refreshServicesBtn">Actualiser</button></div>
+    <div class="service-form"><h3 style="color:var(--green);margin-top:0">Publier une demande</h3><p class="small">Connectez-vous pour décrire votre besoin. Votre demande sera visible par les professionnels et membres autorisés de la plateforme.</p>
+      <div id="serviceLoginHint" class="notice">La publication est réservée aux membres connectés.</div>
+      <form id="serviceRequestForm" class="hidden">
+        <label>Type de service recherché</label><select id="serviceCategory" required><option value="">Choisir un service</option><option>Soins vétérinaires</option><option>Vaccination / déparasitage</option><option>Alimentation animale</option><option>Transport d’animaux</option><option>Achat / vente de bétail</option><option>Construction / aménagement d’enclos</option><option>Conseil technique en élevage</option><option>Matériel et équipements</option><option>Travaux agricoles</option><option>Autre prestation</option></select>
+        <label>Titre de la demande</label><input id="serviceTitle" maxlength="140" required placeholder="Ex. Besoin de vaccination pour 25 ovins">
+        <label>Description du besoin</label><textarea id="serviceDescription" maxlength="1500" required placeholder="Précisez le besoin, la quantité, les délais et les détails utiles..."></textarea>
+        <div class="grid"><div><label>Ville / Localité</label><input id="serviceCity" maxlength="100" required></div><div><label>Budget estimatif (MRU, facultatif)</label><input id="serviceBudget" type="number" min="0" step="1"></div></div>
+        <label>Téléphone de contact</label><input id="servicePhone" type="tel" maxlength="30" required>
+        <button type="submit">Publier ma demande</button>
+      </form><div id="serviceFormStatus" class="status"></div>
+    </div>
+    <h3>Demandes disponibles</h3><p class="small">Les demandes ouvertes sont consultables par les membres connectés.</p>
+    <div class="service-controls"><input id="serviceSearch" type="search" placeholder="Rechercher un service ou un besoin"><select id="serviceFilter"><option value="">Tous les services</option><option>Soins vétérinaires</option><option>Vaccination / déparasitage</option><option>Alimentation animale</option><option>Transport d’animaux</option><option>Conseil technique en élevage</option><option>Travaux agricoles</option><option>Autre prestation</option></select></div>
+    <div id="serviceRequestList"><p class="small">Connectez-vous pour consulter les demandes.</p></div><div id="serviceListStatus" class="status"></div>
+    <h3 style="margin-top:25px">Mes demandes</h3><div id="myServiceRequests"><p class="small">Connectez-vous pour suivre vos demandes.</p></div>
+  </section>
+
+
+  <section class="card hidden" id="messagingSection">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">💬 Messagerie</h2><p class="small">Échangez directement avec les membres au sujet d'une demande ou d'une prestation.</p></div><button type="button" class="secondary" id="refreshMessagesBtn">Actualiser</button></div>
+    <div class="message-layout">
+      <div><h3>Mes conversations</h3><div id="conversationList" class="conversation-list"><p class="small" style="padding:12px">Chargement...</p></div><div id="messageStatus" class="status"></div></div>
+      <div class="chat-panel"><div id="chatHeading"><strong>Sélectionnez une conversation</strong><p class="small">Vos échanges privés apparaîtront ici.</p></div><div id="chatMessages" class="chat-messages"><p class="small">Aucune conversation sélectionnée.</p></div>
+        <form id="messageForm" class="chat-compose hidden"><textarea id="messageBody" maxlength="2000" required placeholder="Écrire un message..."></textarea><button type="submit">Envoyer</button></form>
+      </div>
+    </div>
+    <p class="small">Les messages sont privés entre les deux participants. N'envoyez pas de mot de passe ni d'informations sensibles.</p>
+  </section>
+
+  <section class="card hidden" id="recoveryPanel"><h2>Créer un nouveau mot de passe</h2><p class="small">Après avoir ouvert le lien reçu par email, choisis un nouveau mot de passe.</p><form id="recoveryPasswordForm"><label>Nouveau mot de passe</label><input id="recoveryPassword" type="password" minlength="8" required autocomplete="new-password"><label>Confirmer le mot de passe</label><input id="recoveryPasswordConfirm" type="password" minlength="8" required autocomplete="new-password"><button type="submit">Enregistrer le nouveau mot de passe</button></form><div id="recoveryPasswordStatus" class="status"></div></section>
+
+  <div class="sessionbar" id="sessionBar">Session ouverte : <strong id="sessionEmail"></strong> <button class="secondary" id="logoutBtn">Se déconnecter</button></div>
+
+  <section class="grid" id="authCards">
+    <div class="card"><h2>Créer un compte</h2><p class="small">Inscris-toi pour publier tes annonces.</p>
+      <form id="signupForm">
+        <label>Nom complet</label><input id="signupName" required autocomplete="name">
+        <label>Téléphone</label><input id="signupPhone" autocomplete="tel">
+        <label>Ville</label><input id="signupCity" placeholder="Ex. Sélibabi">
+        <label>Type de compte</label><select id="signupRole" required><option value="">Choisir ton profil</option><option value="Acheteur">Acheteur</option><option value="Éleveur">Éleveur</option><option value="Fournisseur">Fournisseur</option><option value="Agriculteur">Agriculteur</option><option value="Vétérinaire">Vétérinaire</option><option value="Prestataire de services">Prestataire de services</option></select>
+        <label>Email</label><input id="signupEmail" type="email" required autocomplete="email">
+        <label>Mot de passe</label><input id="signupPassword" type="password" required minlength="6" autocomplete="new-password">
+        <button class="wide" type="submit">Créer mon compte</button>
+      </form><div id="signupStatus" class="status"></div>
+    </div>
+    <div class="card"><h2>Connexion</h2><p class="small">Tu as déjà un compte ? Connecte-toi.</p>
+      <form id="loginForm">
+        <label>Email</label><input id="loginEmail" type="email" required autocomplete="email">
+        <label>Mot de passe</label><input id="loginPassword" type="password" required autocomplete="current-password">
+        <button class="wide" type="submit">Se connecter</button>
+      </form><div id="loginStatus" class="status"></div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--green);font-weight:600">Mot de passe oublié ?</summary>
+        <form id="resetRequestForm" style="margin-top:10px"><label>Adresse email du compte</label><input id="resetEmail" type="email" required autocomplete="email"><button type="submit" class="secondary">Recevoir un lien de réinitialisation</button></form><div id="resetRequestStatus" class="status"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card hidden" id="memberArea"><h2>Mon espace membre</h2><p class="small">Tes annonces seront soumises à validation avant leur affichage public.</p>
+  <div class="card" style="margin:12px 0"><h3 style="color:var(--green);margin-top:0">Sécurité du compte</h3><p class="small">Change ton mot de passe depuis une session ouverte.</p><form id="changePasswordForm"><label>Nouveau mot de passe</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><label>Confirmer le nouveau mot de passe</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">Mettre à jour le mot de passe</button></form><div id="changePasswordStatus" class="status"></div><p class="small">Ton adresse de connexion actuelle : <strong id="accountEmailLabel"></strong></p></div>
+  <div class="notice">Photos : JPG, PNG ou WebP, 2 Mo maximum par photo.</div>
+  <div class="card notification-card" style="margin-top:16px;margin-bottom:0"><div class="market-head"><div><h3 style="color:var(--green);margin:0">🔔 Mes notifications & suivi</h3><p class="small">Retrouve ici l’état de tes annonces et les informations importantes liées à tes publications.</p></div><button type="button" class="secondary" id="refreshNotificationsBtn">Actualiser</button></div><div id="notificationSummary" class="notice">Chargement du suivi…</div><div id="notificationList"><p class="small">Les informations apparaîtront après le chargement de tes annonces.</p></div><p class="small">Ces alertes sont générées à partir des statuts actuellement enregistrés dans Supabase. Il ne s’agit pas encore de notifications push ou d’alertes instantanées.</p></div>
+  <div class="card" style="margin-top:16px;margin-bottom:0"><h3 style="color:var(--green);margin-top:0">Mon profil vendeur</h3><p class="small">Maintiens tes coordonnées et ton type d’activité à jour pour faciliter les échanges. Le type de compte décrit ton activité ; il ne donne aucun droit d’administration.</p><form id="profileForm"><label>Nom complet</label><input id="profileName" required maxlength="100"><label>Téléphone</label><input id="profilePhone" type="tel" maxlength="30"><label>Ville / Localité</label><input id="profileCity" maxlength="100"><label>Type de compte</label><select id="profileRole"><option value="Acheteur">Acheteur</option><option value="Éleveur">Éleveur</option><option value="Fournisseur">Fournisseur</option><option value="Agriculteur">Agriculteur</option><option value="Vétérinaire">Vétérinaire</option><option value="Prestataire de services">Prestataire de services</option></select><button type="submit">Enregistrer mon profil</button></form><div id="profileStatus" class="status"></div></div></section>
+
+  <section class="card hidden" id="publishCard"><h2>Publier une annonce</h2>
+    <form id="listingForm">
+      <label>Catégorie</label><select id="listingCategory" required>
+        <option value="">Choisir une catégorie</option>
+        <option>Ovins</option><option>Aliments &amp; Fourrage</option><option>Légumes &amp; Fruits</option><option>Produits agricoles</option><option>Matériel &amp; Intrants</option>
+      </select>
+      <label>Titre</label><input id="listingTitle" maxlength="120" required placeholder="Ex. Bélier mauritanien à vendre">
+      <label>Description</label><textarea id="listingDescription" placeholder="Caractéristiques, quantité, état du produit..."></textarea>
+      <div class="grid"><div><label>Prix (MRU)</label><input id="listingPrice" type="number" min="0" step="1" required></div><div><label>Ville / Localité</label><input id="listingCity" required placeholder="Ex. Sélibabi"></div></div>
+      <label>Téléphone de contact</label><input id="listingPhone" type="tel">
+      <label>Photos (facultatif)</label><input id="listingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <p class="small">Les photos seront stockées dans le bucket public animal-photos.</p>
+      <button class="wide" id="publishBtn" type="submit">Publier mon annonce</button>
+    </form><div id="listingStatus" class="status"></div>
+  </section>
+
+  <section class="card hidden" id="myListingsCard"><h2>Mon espace vendeur</h2><p class="small">Suivez vos publications, modifiez-les et gérez leur disponibilité.</p><div id="sellerSummary" class="grid"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="secondary seller-filter" data-filter="all">Toutes</button><button class="secondary seller-filter" data-filter="pending">En attente</button><button class="secondary seller-filter" data-filter="approved">Approuvées</button><button class="secondary seller-filter" data-filter="rejected">Rejetées</button><button class="secondary seller-filter" data-filter="sold">Vendues</button></div><button class="secondary" id="refreshListingsBtn">Actualiser</button><div id="myListings"><p class="small">Chargement...</p></div><div id="sellerStatus" class="status"></div></section>  <section class="card admin-panel hidden" id="adminPanel">
+    <div class="admin-top"><div><h2>Administration RIM AgroOvin Connect</h2><p class="small">Espace réservé aux membres autorisés de l’équipe.</p></div><button class="secondary" id="refreshAdminBtn">Actualiser</button></div>
+    <div class="grid" id="adminStats"></div>
+    <h3>Annonces à modérer</h3><div id="pendingListings"><p class="small">Chargement...</p></div>
+    <hr style="border:0;border-top:1px solid #dce8dd;margin:24px 0">
+    <h3>Demandes d’inscription à l’annuaire professionnel</h3>
+    <p class="small">Les fiches en attente peuvent être approuvées ou rejetées par un administrateur autorisé.</p>
+    <div id="pendingProfessionals"><p class="small">Chargement...</p></div>
+    <div id="directoryAdminStatus" class="status"></div>
+    <hr style="border:0;border-top:1px solid #dce8dd;margin:24px 0"><h3>Demandes de services à suivre</h3><div id="adminServiceRequests"><p class="small">Chargement...</p></div><div id="adminServiceStatus" class="status"></div>
+    <div id="adminStatus" class="status"></div>
+  </section>
+</main>
+<footer>RIM AgroOvin Connect · V26 — Navigation latérale mobile</footer>
+
+<div id="listingDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Détails de l'annonce" onclick="if(event.target===this)closeListingDetails()">
+ <div class="detail-modal"><button class="modal-close" onclick="closeListingDetails()" aria-label="Fermer">✕ Fermer</button><div id="listingDetailContent"></div></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/confirmation.js"></script>
+<script src="js/portail.js"></script>
+</body></html>
