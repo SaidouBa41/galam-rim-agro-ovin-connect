@@ -12,6 +12,14 @@
 <link rel="stylesheet" href="css/portail.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ill-sheep" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="82" ry="9" fill="#bfdcc6"/><g fill="#3b4a40"><rect x="72" y="94" width="8" height="30" rx="3.5"/><rect x="87" y="96" width="8" height="28" rx="3.5"/><rect x="113" y="96" width="8" height="28" rx="3.5"/><rect x="128" y="94" width="8" height="30" rx="3.5"/></g><g fill="#fff" stroke="#d6e4d9" stroke-width="1.5"><circle cx="66" cy="80" r="20"/><circle cx="92" cy="68" r="26"/><circle cx="122" cy="74" r="24"/><circle cx="104" cy="92" r="24"/><circle cx="80" cy="92" r="20"/></g><ellipse cx="154" cy="84" rx="16" ry="20" fill="#3b4a40"/><ellipse cx="137" cy="76" rx="10" ry="5" fill="#3b4a40" transform="rotate(-25 137 76)"/><ellipse cx="170" cy="76" rx="10" ry="5" fill="#3b4a40" transform="rotate(25 170 76)"/><circle cx="153" cy="64" r="11" fill="#fff" stroke="#d6e4d9" stroke-width="1.5"/><circle cx="148" cy="82" r="2.6" fill="#fff"/><circle cx="160" cy="82" r="2.6" fill="#fff"/></symbol>
+<symbol id="ill-market" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="70" ry="8" fill="#e8d9b5"/><circle cx="72" cy="48" r="15" fill="#e2552f"/><circle cx="104" cy="40" r="17" fill="#f0a02b"/><circle cx="134" cy="50" r="14" fill="#7cb342"/><path d="M60 62h80l-10 58H70z" fill="#176b42"/><path d="M60 62h80" stroke="#0f4a2e" stroke-width="6" stroke-linecap="round"/><path d="M82 76v34M100 76v34M118 76v34" stroke="#2e8b5b" stroke-width="5" stroke-linecap="round"/><path d="M70 62C70 30 130 30 130 62" fill="none" stroke="#0f4a2e" stroke-width="5"/></symbol>
+<symbol id="ill-directory" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="78" ry="8" fill="#c9e3cf"/><g fill="#a9d3b4"><circle cx="46" cy="60" r="16"/><path d="M18 118c0-24 14-36 28-36s28 12 28 36z"/><circle cx="154" cy="60" r="16"/><path d="M126 118c0-24 14-36 28-36s28 12 28 36z"/></g><circle cx="100" cy="48" r="21" fill="#176b42"/><path d="M62 122c0-34 17-50 38-50s38 16 38 50z" fill="#176b42"/><circle cx="100" cy="48" r="21" fill="none"/><path d="M92 50l5 5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ill-services" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="74" ry="8" fill="#d8dee9"/><circle cx="70" cy="68" r="38" fill="#176b42"/><rect x="64" y="46" width="12" height="44" rx="3" fill="#fff"/><rect x="48" y="62" width="44" height="12" rx="3" fill="#fff"/><g transform="rotate(40 138 70)"><rect x="132" y="30" width="12" height="82" rx="6" fill="#52606d"/><path d="M122 22a16 16 0 1 1 32 0v14h-8v-8h-16v8h-8z" fill="#52606d"/></g></symbol>
+<symbol id="ill-booking" viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="72" ry="8" fill="#c9e3cf"/><rect x="42" y="22" width="116" height="98" rx="12" fill="#fff" stroke="#176b42" stroke-width="5"/><path d="M42 34a12 12 0 0 1 12-12h92a12 12 0 0 1 12 12v18H42z" fill="#176b42"/><rect x="64" y="12" width="9" height="24" rx="4" fill="#0f4a2e"/><rect x="127" y="12" width="9" height="24" rx="4" fill="#0f4a2e"/><path d="M72 88l18 18 40-42" fill="none" stroke="#2e9b5f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ill-account" viewBox="0 0 200 140"><circle cx="100" cy="68" r="58" fill="url(#g1)"/><rect x="66" y="22" width="68" height="100" rx="10" fill="#fff"/><circle cx="100" cy="58" r="13" fill="none" stroke="#2e9b5f" stroke-width="5"/><path d="M78 96c0-14 10-22 22-22s22 8 22 22z" fill="none" stroke="#2e9b5f" stroke-width="5" stroke-linejoin="round"/><rect x="86" y="108" width="28" height="5" rx="2.5" fill="#2e9b5f"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bc34a"/><stop offset="1" stop-color="#1fa97a"/></linearGradient></defs></symbol>
+</defs></svg>
 <header>
   <!-- LOGO DU SITE : remplacer plus tard par le logo officiel -->
   <div><div class="brand">🐑 RIM AgroOvin Connect</div><div class="tagline">Élever aujourd’hui, nourrir demain</div></div>
@@ -31,18 +39,44 @@
     <a class="space-link" href="html/client.html">🛍️ Espace client</a>
     <a class="space-link" href="html/equipe.html">🔐 Espace équipe</a>
   </nav>
-  <!-- ACCUEIL SIMPLIFIE GALAM : conserve les points d'entree existants -->
-  <section class="hero hero-compact">
-    <div class="hero-copy">
-      <span class="hero-kicker">RIM AGROOVIN CONNECT</span>
-      <h1>Bienvenue sur votre plateforme agropastorale.</h1>
-      <p>Découvrez les annonces, les moutons et les services disponibles partout en Mauritanie.</p>
-      <div class="hero-search-shortcut" role="note">🔎 Retrouvez rapidement une annonce ou un professionnel grâce aux rubriques ci-dessous.</div>
+  <!-- ACCUEIL V28 : bandeau + cartes d'entrée + parcours -->
+  <section class="hero home-hero">
+    <div class="home-hero-copy">
+      <span class="hero-kicker">RIM AGROOVIN CONNECT · MAURITANIE</span>
+      <h1>Le marché du mouton,<br>simple et de confiance.</h1>
+      <p>Réservez vos moutons, trouvez des éleveurs et des services, suivez vos commandes. Tout au même endroit.</p>
       <div class="hero-actions">
-        <a class="hero-link primary" href="#marketplacePublic">Explorer les annonces</a>
-        <a class="hero-link outline" href="#authCards">Connexion / Créer un compte</a>
+        <a class="hero-link primary" href="#sheep" data-go="sheep">🐑 Voir les moutons</a>
+        <a class="hero-link outline" href="#authCards" data-go="account">Connexion / Créer un compte</a>
       </div>
     </div>
+    <svg class="home-hero-art" viewBox="0 0 200 140" aria-hidden="true"><use href="#ill-sheep"/></svg>
+  </section>
+
+  <section id="homeCards" class="home-block">
+    <h2 class="home-title">Que souhaitez-vous faire ?</h2>
+    <div class="home-grid">
+      <a class="home-card feat" href="#sheep" data-go="sheep"><span class="hc-art t-sand"><svg viewBox="0 0 200 140"><use href="#ill-sheep"/></svg></span><span class="hc-txt"><b>Voir les moutons</b><small>Choisissez et réservez en quelques clics</small></span><i>→</i></a>
+      <a class="home-card" href="#market" data-go="market"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-market"/></svg></span><span class="hc-txt"><b>Marketplace</b><small>Annonces agropastorales</small></span><i>→</i></a>
+      <a class="home-card" href="#directory" data-go="directory"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-directory"/></svg></span><span class="hc-txt"><b>Annuaire</b><small>Éleveurs, vétérinaires, fournisseurs</small></span><i>→</i></a>
+      <a class="home-card" href="#services" data-go="services"><span class="hc-art t-sky"><svg viewBox="0 0 200 140"><use href="#ill-services"/></svg></span><span class="hc-txt"><b>Services</b><small>Demandez de l’aide ou proposez la vôtre</small></span><i>→</i></a>
+      <a class="home-card" href="#sheepOrders" data-go="sheep" data-scroll="sheepOrders"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-booking"/></svg></span><span class="hc-txt"><b>Mes réservations</b><small>Suivez l’état de vos demandes</small></span><i>→</i></a>
+      <a class="home-card" href="#authCards" data-go="account"><span class="hc-art t-lime"><svg viewBox="0 0 200 140"><use href="#ill-account"/></svg></span><span class="hc-txt"><b>Mon compte</b><small>Connexion, profil, mes annonces</small></span><i>→</i></a>
+    </div>
+  </section>
+
+  <section id="homeClient" class="home-client">
+    <div><span class="hero-kicker" style="color:#f0dfb8">ESPACE CLIENT</span><h2>Devenez client et voyez les moutons en avance.</h2><p>Les clients validés accèdent en exclusivité aux nouveaux moutons avant leur publication, avec un suivi complet de leurs commandes et paiements.</p></div>
+    <a class="hero-link primary" href="html/client.html">Découvrir l’espace client →</a>
+  </section>
+
+  <section id="homeHow" class="home-block">
+    <h2 class="home-title">Comment ça marche</h2>
+    <ol class="home-steps">
+      <li><b>1</b><span><strong>Créez votre compte</strong><small>Gratuit, avec votre numéro WhatsApp.</small></span></li>
+      <li><b>2</b><span><strong>Réservez un mouton</strong><small>Choisissez dans le catalogue et envoyez votre demande.</small></span></li>
+      <li><b>3</b><span><strong>Suivez et récupérez</strong><small>RIM AgroOvin confirme, vous êtes informé à chaque étape.</small></span></li>
+    </ol>
   </section>
 
   <section id="marketplacePublic" class="card">
@@ -191,7 +225,7 @@
   <button type="button" data-target-view="account" aria-label="Mon espace"><span>👤</span><small>Mon espace</small></button>
   <button type="button" id="bottomMoreBtn" aria-label="Plus de rubriques"><span>☰</span><small>Plus</small></button>
 </nav>
-<footer>RIM AgroOvin Connect · V26 — Navigation latérale mobile</footer>
+<footer>RIM AgroOvin Connect · Élever aujourd’hui, nourrir demain</footer>
 
 <div id="listingDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Détails de l'annonce" onclick="if(event.target===this)closeListingDetails()">
  <div class="detail-modal"><button class="modal-close" onclick="closeListingDetails()" aria-label="Fermer">✕ Fermer</button><div id="listingDetailContent"></div></div>
