@@ -448,7 +448,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
 /* Navigation mono-page : les rubriques sont affichées sans recharger le site. */
 (function(){
  const views={
-  home:['.hero','#homeCards','#homeClient','#homeHow'],
+  home:['.hero','#homeCards','#homeHow'],
   market:['#marketplacePublic','#myFavorites'],
   sheep:['#sheepSection'],
   directory:['#professionalDirectory'],
@@ -471,6 +471,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
    if(btn.dataset.targetView===name)btn.setAttribute('aria-current','page');
    else btn.removeAttribute('aria-current');
   });
+  const vb=document.getElementById('viewBar');if(vb){vb.classList.toggle('on',name!=='home');const T={market:'Marketplace',sheep:'Moutons',directory:'Annuaire',services:'Services',messages:'Messagerie',account:'Mon compte'};document.getElementById('viewTitle').textContent=T[name]||''}
   try{history.replaceState(null,'','#'+(name==='home'?'accueil':name));}catch(e){}
   window.scrollTo({top:0,behavior:'smooth'});
  }

@@ -246,3 +246,12 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
  .main-nav .space-link:first-of-type{margin-left:auto}
  .main-nav .space-link:hover{background:#174d32;color:#fff;border-color:#174d32}
 }
+
+/* ===== V28 · Plus de menu de bureau : les cartes de l'accueil servent de navigation ===== */
+.view-bar{display:none}
+.view-bar.on{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;margin:-6px 0 14px;padding:8px 2px;background:rgba(243,246,242,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #dce8dd}
+.view-bar button{margin:0;padding:9px 15px;border-radius:999px;background:#174d32;color:#fff;font-size:.92rem;font-weight:700;box-shadow:none}
+.view-bar b{font-size:1.1rem;color:#123e2a}
+@media(min-width:701px){.main-nav,.mobile-menu-toggle{display:none!important}}
+@media(max-width:600px){.home-card.feat{grid-column:auto}.view-bar.on{top:0}}
+.home-hero.nav-inactive,.home-block.nav-inactive,.home-client.nav-inactive{display:none!important}
