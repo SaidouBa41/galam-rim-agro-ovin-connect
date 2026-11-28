@@ -31,8 +31,19 @@
     <a class="space-link" href="html/client.html">🛍️ Espace client</a>
     <a class="space-link" href="html/equipe.html">🔐 Espace équipe</a>
   </nav>
-  <!-- IMAGE PRINCIPALE - ACCUEIL : ajouter une image de couverture ultérieurement -->
-  <section class="hero"><div class="hero-copy"><span class="hero-kicker">LE MARCHÉ AGROPASTORAL, EN UN SEUL ESPACE</span><h1>Connectons les acteurs<br>du monde agropastoral.</h1><p>Découvrez des annonces, trouvez des produits et rapprochez-vous des éleveurs, agriculteurs et fournisseurs partout en Mauritanie.</p><div class="hero-actions"><a class="hero-link primary" href="#marketplacePublic">Explorer les annonces</a><a class="hero-link outline" href="#authCards">Rejoindre la plateforme</a></div></div><div class="hero-symbol" aria-hidden="true">🐑<span>🌿</span></div></section>
+  <!-- ACCUEIL SIMPLIFIE GALAM : conserve les points d'entree existants -->
+  <section class="hero hero-compact">
+    <div class="hero-copy">
+      <span class="hero-kicker">RIM AGROOVIN CONNECT</span>
+      <h1>Bienvenue sur votre plateforme agropastorale.</h1>
+      <p>Découvrez les annonces, les moutons et les services disponibles partout en Mauritanie.</p>
+      <div class="hero-search-shortcut" role="note">🔎 Retrouvez rapidement une annonce ou un professionnel grâce aux rubriques ci-dessous.</div>
+      <div class="hero-actions">
+        <a class="hero-link primary" href="#marketplacePublic">Explorer les annonces</a>
+        <a class="hero-link outline" href="#authCards">Connexion / Créer un compte</a>
+      </div>
+    </div>
+  </section>
 
   <section id="marketplacePublic" class="card">
     <div class="market-head"><div><h2 style="margin-bottom:5px">Marketplace</h2><p class="small">Découvrez les annonces agropastorales disponibles en Mauritanie.</p></div><button class="secondary" id="refreshMarketBtn">Actualiser</button></div>
@@ -173,6 +184,13 @@
     <div id="adminStatus" class="status"></div>
   </section>
 </main>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation rapide">
+  <button type="button" data-target-view="home" aria-label="Accueil"><span>⌂</span><small>Accueil</small></button>
+  <button type="button" data-target-view="market" aria-label="Marketplace"><span>🛒</span><small>Marché</small></button>
+  <button type="button" data-target-view="sheep" aria-label="Moutons"><span>🐑</span><small>Moutons</small></button>
+  <button type="button" data-target-view="account" aria-label="Mon espace"><span>👤</span><small>Mon espace</small></button>
+  <button type="button" id="bottomMoreBtn" aria-label="Plus de rubriques"><span>☰</span><small>Plus</small></button>
+</nav>
 <footer>RIM AgroOvin Connect · V26 — Navigation latérale mobile</footer>
 
 <div id="listingDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Détails de l'annonce" onclick="if(event.target===this)closeListingDetails()">
