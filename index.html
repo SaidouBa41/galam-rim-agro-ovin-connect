@@ -15,7 +15,7 @@
 <header>
   <!-- LOGO DU SITE : remplacer plus tard par le logo officiel -->
   <div><div class="brand">🐑 RIM AgroOvin Connect</div><div class="tagline">Élever aujourd’hui, nourrir demain</div></div>
-  <span>V26 · Navigation latérale mobile</span>
+  <span id="notifBox"></span>
 </header>
 <main>
   <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mainNavigation">☰ Menu</button>
@@ -23,6 +23,7 @@
   <nav class="main-nav" id="mainNavigation" aria-label="Navigation principale">
     <button type="button" data-view="home" aria-current="page">🏠 Accueil</button>
     <button type="button" data-view="market">🛒 Marketplace</button>
+    <button type="button" data-view="sheep">🐑 Moutons</button>
     <button type="button" data-view="directory">👥 Annuaire</button>
     <button type="button" data-view="services">🧰 Services</button>
     <button type="button" data-view="messages">💬 Messagerie</button>
@@ -42,6 +43,14 @@
     </div>
     <div id="marketListings"><p class="small">Chargement des annonces...</p></div>
     <div id="marketStatus" class="status"></div>
+  </section>
+
+  <section id="sheepSection" class="card">
+    <div class="market-head"><div><h2 style="margin-bottom:5px">🐑 Moutons de RIM AgroOvin</h2><p class="small">Réservez nos moutons. Les clients validés voient en plus les moutons exclusifs.</p></div><button class="secondary" id="refreshSheepBtn" type="button">Actualiser</button></div>
+    <div id="sheepMember"></div><div id="sheepMsg"></div>
+    <div class="market-controls"><input id="sheepSearch" type="search" placeholder="Rechercher race, sexe…" aria-label="Rechercher un mouton"></div>
+    <div id="sheepGrid" class="sheep-grid"><p class="small">Chargement…</p></div>
+    <div id="sheepOrders"></div>
   </section>
 
   <section id="myFavorites" class="card"><div class="market-head"><div><h2 style="margin-bottom:5px">❤️ Mes favoris</h2><p class="small">Retrouvez les annonces enregistrées pour les consulter plus tard. Les favoris sont conservés sur cet appareil.</p></div><button class="secondary" id="showAllFavoritesBtn">Voir toutes les annonces</button></div><div id="favoriteListings"><p class="favorites-empty">Aucune annonce enregistrée pour le moment.</p></div></section>
@@ -172,4 +181,6 @@
 <script src="js/config.js"></script>
 <script src="js/confirmation.js"></script>
 <script src="js/portail.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/moutons.js"></script>
 </body></html>

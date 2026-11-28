@@ -450,6 +450,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
  const views={
   home:['.hero'],
   market:['#marketplacePublic','#myFavorites'],
+  sheep:['#sheepSection'],
   directory:['#professionalDirectory'],
   services:['#serviceRequests'],
   messages:['#messagingSection'],
@@ -481,5 +482,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
  document.querySelectorAll('.hero-actions a[href="#authCards"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView('account')}));
  // Les liens d'accès à la messagerie depuis les annonces peuvent l'afficher directement.
  window.rimShowView=showView;
+ const initialView=(location.hash||'').slice(1);
  showView('home');
+ if(initialView==='sheep')showView('sheep');
 })();
