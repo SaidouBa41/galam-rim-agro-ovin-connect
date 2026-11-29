@@ -41,34 +41,27 @@
     <button type="button" data-view="account">👤 Mon espace</button>
     <a class="space-link" href="html/client.html">🛍️ Espace client</a>
     <a class="space-link" href="html/equipe.html">🔐 Espace équipe</a>
+    <a class="space-link side-cta" href="#authCards" data-go="account">Se connecter / S’inscrire</a>
   </nav>
   <!-- ACCUEIL V28 : bandeau + cartes d'entrée + parcours -->
-  <section class="hero home-hero">
-    <div class="home-hero-copy">
-      <span class="hero-kicker">RIM AGROOVIN CONNECT · MAURITANIE</span>
-      <h1>Le marché du mouton,<br>simple et de confiance.</h1>
-      <p>Réservez vos moutons, trouvez des éleveurs et des services, suivez vos commandes. Tout au même endroit.</p>
-      <div class="hero-actions">
-        <a class="hero-link primary" href="#sheep" data-go="sheep">🐑 Voir les moutons</a>
-        <a class="hero-link outline" href="#authCards" data-go="account">Connexion / Créer un compte</a>
-      </div>
-    </div>
-    <svg class="home-hero-art" viewBox="0 0 200 140" aria-hidden="true"><use href="#ill-sheep"/></svg>
+  <section id="homeSearch" class="home-search">
+    <p class="home-hello">Bonjour 👋 Bienvenue chez RIM AgroOvin</p>
+    <form id="homeSearchForm" class="home-searchbox" role="search">
+      <input id="homeSearchInput" type="search" placeholder="Que cherchez-vous ? Un mouton, un service, un éleveur…" aria-label="Rechercher un mouton">
+      <div class="hs-row"><span class="hs-chips"><button type="button" data-go="sheep">🐑 Moutons</button><button type="button" data-go="market">🛒 Annonces</button><button type="button" data-go="directory">👥 Annuaire</button><button type="button" data-go="services">🧰 Services</button></span><button type="submit" class="hs-go" aria-label="Rechercher">Rechercher →</button></div>
+    </form>
   </section>
 
   <div id="viewBar" class="view-bar"><button type="button" id="viewBack" data-go="home">← Accueil</button><b id="viewTitle"></b></div>
   <section id="homeCards" class="home-block">
     <h2 class="home-title">Que souhaitez-vous faire ?</h2>
     <div class="home-grid">
-      <a class="home-card feat" href="#sheep" data-go="sheep"><span class="hc-art t-sand"><svg viewBox="0 0 200 140"><use href="#ill-sheep"/></svg></span><span class="hc-txt"><b>Voir les moutons</b><small>Choisissez et réservez en quelques clics</small></span><i>→</i></a>
-      <a class="home-card" href="#market" data-go="market"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-market"/></svg></span><span class="hc-txt"><b>Marketplace</b><small>Annonces agropastorales</small></span><i>→</i></a>
-      <a class="home-card" href="#directory" data-go="directory"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-directory"/></svg></span><span class="hc-txt"><b>Annuaire</b><small>Éleveurs, vétérinaires, fournisseurs</small></span><i>→</i></a>
-      <a class="home-card" href="#services" data-go="services"><span class="hc-art t-sky"><svg viewBox="0 0 200 140"><use href="#ill-services"/></svg></span><span class="hc-txt"><b>Services</b><small>Demandez de l’aide ou proposez la vôtre</small></span><i>→</i></a>
-      <a class="home-card" href="#sheepOrders" data-go="sheep" data-scroll="sheepOrders"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-booking"/></svg></span><span class="hc-txt"><b>Mes réservations</b><small>Suivez l’état de vos demandes</small></span><i>→</i></a>
-      <a class="home-card" href="#authCards" data-go="account"><span class="hc-art t-lime"><svg viewBox="0 0 200 140"><use href="#ill-account"/></svg></span><span class="hc-txt"><b>Mon compte</b><small>Connexion, profil, mes annonces</small></span><i>→</i></a>
-      <a class="home-card" href="#messages" data-go="messages"><span class="hc-art t-sky"><svg viewBox="0 0 200 140"><use href="#ill-chat"/></svg></span><span class="hc-txt"><b>Messagerie</b><small>Échangez avec vendeurs et clients</small></span><i>→</i></a>
-      <a class="home-card" href="html/client.html"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-client"/></svg></span><span class="hc-txt"><b>Espace client</b><small>Moutons exclusifs, commandes, paiements</small></span><i>→</i></a>
-      <a class="home-card" href="html/equipe.html"><span class="hc-art t-sky"><svg viewBox="0 0 200 140"><use href="#ill-team"/></svg></span><span class="hc-txt"><b>Espace équipe</b><small>Réservé à l’équipe RIM AgroOvin</small></span><i>→</i></a>
+      <a class="home-card" href="#sheep" data-go="sheep"><span class="hc-art t-sand"><svg viewBox="0 0 200 140"><use href="#ill-sheep"/></svg></span><span class="hc-txt"><b>Voir les moutons</b><small>Choisissez un mouton dans le catalogue et envoyez votre demande de réservation.</small></span><span class="hc-btn">Voir le catalogue</span></a>
+      <a class="home-card" href="#market" data-go="market"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-market"/></svg></span><span class="hc-txt"><b>Marketplace</b><small>Parcourez ou publiez des annonces agropastorales : animaux, aliments, matériel.</small></span><span class="hc-btn">Parcourir les annonces</span></a>
+      <a class="home-card" href="#directory" data-go="directory"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-directory"/></svg></span><span class="hc-txt"><b>Annuaire</b><small>Trouvez éleveurs, vétérinaires et fournisseurs près de vous.</small></span><span class="hc-btn">Ouvrir l’annuaire</span></a>
+      <a class="home-card" href="#services" data-go="services"><span class="hc-art t-sky"><svg viewBox="0 0 200 140"><use href="#ill-services"/></svg></span><span class="hc-txt"><b>Services</b><small>Demandez de l’aide ou proposez vos prestations aux éleveurs.</small></span><span class="hc-btn">Demander un service</span></a>
+      <a class="home-card" href="#sheepOrders" data-go="sheep" data-scroll="sheepOrders"><span class="hc-art t-mint"><svg viewBox="0 0 200 140"><use href="#ill-booking"/></svg></span><span class="hc-txt"><b>Mes réservations</b><small>Suivez l’état de vos demandes, de la confirmation au retrait.</small></span><span class="hc-btn">Voir mes demandes</span></a>
+      <a class="home-card" href="html/client.html"><span class="hc-art t-gold"><svg viewBox="0 0 200 140"><use href="#ill-client"/></svg></span><span class="hc-txt"><b>Espace client</b><small>Moutons exclusifs en avance, commandes et paiements. Réservé aux clients validés.</small></span><span class="hc-btn">Entrer dans l’espace client</span></a>
     </div>
   </section>
 

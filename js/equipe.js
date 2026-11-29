@@ -209,3 +209,16 @@ roleForm.onsubmit=async ev=>{ev.preventDefault();try{
  }catch(err){teamMsg.innerHTML='<div class="status err">'+esc(err.message)+'</div>'}};
 async function deleteEmployee(id){if(!confirm('Supprimer cette fiche collaborateur ?'))return;try{const {error}=await client.from('rim_team_employees').delete().eq('id',id);if(error)throw error;await loadTeam()}catch(e){teamMsg.innerHTML='<div class="status err">'+esc(e.message)+'</div>'}}
 async function removeRole(id){if(!confirm('Retirer le rôle de cet utilisateur ?'))return;try{const {error}=await client.from('rim_team_roles').delete().eq('user_id',id);if(error)throw error;await loadTeam()}catch(e){teamMsg.innerHTML='<div class="status err">'+esc(e.message)+'</div>'}}
+
+
+/* ===== Navigation par modules (barre d'icônes + menu du module) ===== */
+const MODS={gestion:{t:'Gestion',pages:['dashboard','transactions','profitability','reports']},elevage:{t:'Élevage',pages:['livestock','stock']},admin:{t:'Administration',pages:['team','audit']}};
+function modOf(p){return Object.keys(MODS).find(k=>MODS[k].pages.includes(p))||'gestion'}
+function visiblePages(m){return MODS[m].pages.filter(p=>{const n=document.querySelector('.nav button[data-page="'+p+'"]');return n&&!n.classList.contains('hidden')})}
+function setModule(m){document.querySelectorAll('.navgrp').forEach(g=>g.classList.toggle('off',g.dataset.mod!==m));document.querySelectorAll('.rail-b[data-mod]').forEach(b=>b.classList.toggle('active',b.dataset.mod===m));const t=document.getElementById('modTitle');if(t)t.textContent=MODS[m].t}
+function refreshRail(){document.querySelectorAll('.rail-b[data-mod]').forEach(b=>b.classList.toggle('hidden',!visiblePages(b.dataset.mod).length))}
+const _go=go;go=function(p){_go(p);setModule(modOf(p));refreshRail()};
+const _applyRoleAccess=applyRoleAccess;applyRoleAccess=function(){_applyRoleAccess.apply(this,arguments);refreshRail()};
+document.querySelectorAll('.rail-b[data-mod]').forEach(b=>b.addEventListener('click',()=>{const v=visiblePages(b.dataset.mod);setModule(b.dataset.mod);if(v.length)go(v[0])}));
+/* Reprise automatique de la session (plus besoin de se reconnecter à chaque visite) */
+window.addEventListener('load',()=>{try{start().catch(()=>{})}catch(e){}});

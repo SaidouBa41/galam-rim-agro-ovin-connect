@@ -448,7 +448,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
 /* Navigation mono-page : les rubriques sont affichées sans recharger le site. */
 (function(){
  const views={
-  home:['.hero','#homeCards','#homeHow'],
+  home:['#homeSearch','#homeCards','#homeHow'],
   market:['#marketplacePublic','#myFavorites'],
   sheep:['#sheepSection'],
   directory:['#professionalDirectory'],
@@ -495,6 +495,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
  document.querySelectorAll('.hero-actions a[href="#authCards"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView('account')}));
  // Les liens d'accès à la messagerie depuis les annonces peuvent l'afficher directement.
  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();showView(g.dataset.go);closeMobileNav();if(g.dataset.scroll)setTimeout(()=>{const t=document.getElementById(g.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},150)});
+ const hsf=document.getElementById('homeSearchForm');if(hsf)hsf.addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('homeSearchInput').value.trim();showView('sheep');const si=document.getElementById('sheepSearch');if(si){si.value=q;si.dispatchEvent(new Event('input'))}});
  window.rimShowView=showView;
  const initialView=(location.hash||'').slice(1);
  showView('home');
