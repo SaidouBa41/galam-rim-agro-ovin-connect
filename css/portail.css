@@ -291,3 +291,5 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
  .main-nav{top:104px!important}
  .main-nav .side-cta{font-size:.88rem;white-space:nowrap;padding:12px 8px}
 }
+
+.sheep-card.reserved img{opacity:.55;filter:grayscale(.4)}.sheep-res{background:#e8ecf3;color:#3b4a63}.sheep-card button:disabled{opacity:.6;cursor:not-allowed}

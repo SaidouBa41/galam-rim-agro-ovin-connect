@@ -9,12 +9,12 @@
  function msg(t,err){const m=el('sheepMsg');m.innerHTML=t?`<div class="status ${err?'err':''}" style="display:block">${esc(t)}</div>`:''}
  async function load(){
   const {data:s}=await db.auth.getSession();user=s.session?.user||null;
-  const pub=await db.from('rim_catalogue_public').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at').order('created_at',{ascending:false});
+  const pub=await db.from('rim_catalogue_public').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,reserved').order('created_at',{ascending:false});
   if(pub.error){el('sheepGrid').innerHTML='<p class="small">Catalogue indisponible pour le moment.</p>';return}
   const map=new Map((pub.data||[]).map(a=>[a.id,{...a,exclusive:false}]));
   member=null;orders=[];
   if(user){
-   const [cl,mb,od]=await Promise.all([db.from('rim_catalogue_clients').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,clients_only'),db.from('rim_client_memberships').select('*').eq('user_id',user.id).maybeSingle(),db.from('rim_client_orders').select('*').eq('client_id',user.id).order('created_at',{ascending:false})]);
+   const [cl,mb,od]=await Promise.all([db.from('rim_catalogue_clients').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,clients_only,reserved'),db.from('rim_client_memberships').select('*').eq('user_id',user.id).maybeSingle(),db.from('rim_client_orders').select('*').eq('client_id',user.id).order('created_at',{ascending:false})]);
    (cl.data||[]).forEach(a=>map.set(a.id,{...a,exclusive:!!a.clients_only}));
    member=mb.data||null;orders=od.data||[];
   }
@@ -33,15 +33,15 @@
   const ask=el('askClient');if(ask)ask.onclick=async()=>{const {error}=await db.rpc('rim_request_membership');if(error)msg(error.message,true);else{msg('Demande envoyée. Elle sera examinée par RIM AgroOvin.');load()}};
   const q=(el('sheepSearch').value||'').toLowerCase();
   const rows=list.filter(a=>`${a.animal_code} ${a.breed||''} ${a.sex||''}`.toLowerCase().includes(q));
-  el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card">${a.photo_url?`<img loading="lazy" src="${esc(a.photo_url)}" alt="Mouton ${esc(a.animal_code)}">`:'<div class="sheep-ph">🐑</div>'}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p><div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${a.public_price==null?'disabled':''}>Réserver</button></div></article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';
+  el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card${a.reserved?' reserved':''}">${a.photo_url?`<img loading="lazy" src="${esc(a.photo_url)}" alt="Mouton ${esc(a.animal_code)}">`:'<div class="sheep-ph">🐑</div>'}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''} ${a.reserved?'<span class="sheep-tag sheep-res">Réservé</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p><div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${(a.public_price==null||a.reserved)?'disabled':''}>${a.reserved?'Déjà réservé':'Réserver'}</button></div></article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';
   el('sheepOrders').innerHTML=!user?'':'<h3>Mes réservations</h3>'+(orders.length?orders.map(o=>`<div class="sheep-o"><span><b>${esc(o.animal_code_snapshot)}</b> · ${money(o.price_snapshot)} · ${new Date(o.created_at).toLocaleDateString('fr-FR')}</span><span><span class="sheep-tag">${lab[o.status]||esc(o.status)}</span> ${o.status==='pending'?`<button type="button" class="secondary" data-cancel="${o.id}" style="margin:0 0 0 6px;padding:6px 10px">Annuler</button>`:''}</span></div>`).join(''):'<p class="small">Aucune réservation pour le moment.</p>');
  }
  async function reserve(id){
-  const a=list.find(x=>x.id===id);if(!a)return;
+  const a=list.find(x=>x.id===id);if(!a)return;if(a.reserved){msg('Ce mouton est déjà réservé par un autre client.',true);return}
   if(!user){msg('Connectez-vous dans « Mon espace » pour réserver.',true);return}
   if(!confirm('Réserver '+(a.breed||'Mouton')+' '+a.animal_code+' à '+money(a.public_price)+' ?\nLa réservation reste en attente jusqu’à confirmation par RIM AgroOvin.'))return;
   const {error}=await db.from('rim_client_orders').insert({client_id:user.id,animal_id:a.id,animal_code_snapshot:a.animal_code,price_snapshot:a.public_price,status:'pending'});
-  if(error)msg(error.message,true);else{msg('Demande envoyée. Suivez-la dans « Mes réservations » ci-dessous.');load()}
+  if(error){msg(/row-level security|duplicate key/i.test(error.message||'')?'Ce mouton n’est plus disponible : il vient d’être réservé.':error.message,true);load()}else{msg('Demande envoyée. Suivez-la dans « Mes réservations » ci-dessous.');load()}
  }
  async function cancel(id){if(!confirm('Annuler cette demande ?'))return;const {error}=await db.from('rim_client_orders').update({status:'cancelled'}).eq('id',id);if(error)msg(error.message,true);else{msg('Demande annulée.');load()}}
  el('sheepSection').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)reserve(b.dataset.id);const c=e.target.closest('button[data-cancel]');if(c)cancel(c.dataset.cancel)});
