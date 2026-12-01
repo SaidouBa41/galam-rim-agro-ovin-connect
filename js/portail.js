@@ -350,9 +350,11 @@ $("refreshAdminBtn").addEventListener("click",()=>{loadAdminListings();loadAdmin
 // ENVOI DES PHOTOS AU BUCKET SUPABASE STORAGE
 async function uploadPhotos(user,files){
  const urls=[];
- for(const file of files){
+ for(let file of files){
   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format photo non accepté : "+file.name);
-  if(file.size>2*1024*1024)throw new Error("La photo "+file.name+" dépasse 2 Mo.");
+  if(file.size>15*1024*1024)throw new Error("La photo "+file.name+" est trop lourde (15 Mo max).");
+  if(window.RIMPhoto)file=await RIMPhoto.compress(file);
+  if(file.size>2*1024*1024)throw new Error("La photo "+file.name+" dépasse 2 Mo même après compression.");
   const filename=file.name.toLowerCase().replace(/[^a-z0-9._-]/g,"-");
   const objectPath=user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"-"+filename;
   const {error}=await supabaseClient.storage.from(PHOTO_BUCKET).upload(objectPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});

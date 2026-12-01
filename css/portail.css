@@ -293,3 +293,6 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 }
 
 .sheep-card.reserved img{opacity:.55;filter:grayscale(.4)}.sheep-res{background:#e8ecf3;color:#3b4a63}.sheep-card button:disabled{opacity:.6;cursor:not-allowed}
+
+.sheep-wa{display:block;margin-top:8px;text-align:center;padding:9px 10px;border-radius:10px;background:#e7f7ec;color:#116b36;font-weight:600;font-size:.92rem;text-decoration:none}.sheep-wa:hover{background:#d3f0dc}
+.sheep-card img,.market-card img{content-visibility:auto}
