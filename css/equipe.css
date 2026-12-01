@@ -35,3 +35,4 @@ body{background:#fff}.shell{display:flex;min-height:100vh;background:#fff}
  .side2 .nav{display:block}.navgrp{display:flex;gap:6px;overflow-x:auto}.side2 .nav button{width:auto;white-space:nowrap;margin:0;background:#fff;border-color:#e6ebe8}
  .main{padding:14px}
 }
+.rail-logo{background:#fcf8f3;overflow:hidden}.rail-logo img{width:34px!important;height:31px!important}

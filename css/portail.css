@@ -296,3 +296,5 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 
 .sheep-wa{display:block;margin-top:8px;text-align:center;padding:9px 10px;border-radius:10px;background:#e7f7ec;color:#116b36;font-weight:600;font-size:.92rem;text-decoration:none}.sheep-wa:hover{background:#d3f0dc}
 .sheep-card img,.market-card img{content-visibility:auto}
+
+.brandrow{display:flex;align-items:center;gap:10px}.brandlogo{width:46px;height:42px;border-radius:10px;object-fit:cover;background:#fcf8f3;flex:none}
