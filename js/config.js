@@ -10,5 +10,7 @@ window.RIM_CONFIG = Object.freeze({
   siteUrl: 'https://saidouba41.github.io/galam-rim-agro-ovin-connect/',
   photoBucket: 'animal-photos',
   // Numéro WhatsApp de RIM AgroOvin, format international sans + ni espaces (ex. 22236000000). Vide = bouton masqué.
-  whatsapp: '22241585404'
+  whatsapp: '22241585404',
+  // Clé publique des notifications téléphone (publique par nature). La clé privée est dans le paquet privé.
+  vapidPublicKey: 'BIm3U_nFP7PPMIZQu6GZgIMM4TTRmBLZej63ldlyOFSCRiIQazRyx0fZ715jhPih2qrLrDuyi7X97no8qEi9KuI'
 });

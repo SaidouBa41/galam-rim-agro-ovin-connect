@@ -71,6 +71,7 @@
  'Impossible de charger l’espace client.':'تعذّر تحميل فضاء الزبائن.','Le chargement prend trop de temps. Vérifiez votre connexion.':'التحميل يستغرق وقتًا طويلًا. تحقق من اتصالك.','Connexion lente ou interrompue.':'الاتصال بطيء أو منقطع.','Détail technique :':'تفصيل تقني :',
  'Nom non renseigné':'الاسم غير مُدخل','Téléphone non renseigné':'الهاتف غير مُدخل','Client :':'الزبون :','Reste :':'المتبقي :','Validé :':'المؤكَّد :','Interne :':'داخلي :','Aucune commande.':'لا توجد طلبات.',
  'Recevoir les alertes par email':'تلقّي التنبيهات عبر البريد الإلكتروني','Nouveaux moutons, état de vos réservations.':'الأغنام الجديدة وحالة حجوزاتكم.',
+ 'Notifications sur ce téléphone':'إشعارات على هذا الهاتف','Reçues même quand le site est fermé.':'تصلكم حتى عندما يكون الموقع مغلقًا.','Activer':'تفعيل','Désactiver':'إيقاف',
  'Approuvées':'مقبولة','Rejetées':'مرفوضة','Vendues':'مباعة','Gratuit':'مجاني','Prix':'السعر','← Accueil':'الرئيسية →','Voir':'عرض','Voir les détails':'عرض التفاصيل','Ajouter aux favoris':'أضف إلى المفضلة','Retirer des favoris':'إزالة من المفضلة'
  };
  const norm=s=>String(s).replace(/\s+/g,' ').replace(/[’‘]/g,"'").trim();
