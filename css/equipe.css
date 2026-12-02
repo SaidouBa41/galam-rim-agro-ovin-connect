@@ -36,3 +36,7 @@ body{background:#fff}.shell{display:flex;min-height:100vh;background:#fff}
  .main{padding:14px}
 }
 .rail-logo{background:#fcf8f3;overflow:hidden}.rail-logo img{width:34px!important;height:31px!important}
+
+.ae-photos{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}.ae-ph{position:relative;width:92px}.ae-ph img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:2px solid #e1e9e3;display:block}.ae-ph.cover img{border-color:#176b42}
+.ae-ph .ae-tag{position:absolute;left:4px;top:4px;background:#176b42;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.ae-ph button{border:0;border-radius:8px;font-size:12px;padding:4px 6px;margin-top:4px;cursor:pointer;background:#eef3ef}.ae-ph .ae-x{position:absolute;right:4px;top:4px;margin:0;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;padding:0}

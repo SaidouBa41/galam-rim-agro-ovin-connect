@@ -298,3 +298,12 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .sheep-card img,.market-card img{content-visibility:auto}
 
 .brandrow{display:flex;align-items:center;gap:10px}.brandlogo{width:46px;height:42px;border-radius:10px;object-fit:cover;background:#fcf8f3;flex:none}
+
+.sheep-gal .sg-main{display:block;width:100%}
+.sg-th{display:flex;gap:6px;margin-top:6px}.sheep-card .sg-th img,.animal .sg-th img{width:calc((100% - 24px)/5);min-width:44px;max-width:64px;aspect-ratio:1;object-fit:cover;border-radius:8px;height:auto}
+
+html.is-ar body{font-family:'Segoe UI','Noto Sans Arabic','Tahoma',system-ui,sans-serif;line-height:1.7}
+html.is-ar input,html.is-ar textarea,html.is-ar select{text-align:right}
+html.is-ar input[type=email],html.is-ar input[type=tel],html.is-ar input[type=number]{direction:ltr;text-align:right}
+html.is-ar .sheep-wa{direction:rtl}
+html.is-ar .main-nav .space-link:first-of-type::before{content:"الفضاءات";left:auto;right:12px;letter-spacing:0;text-transform:none}

@@ -1,7 +1,7 @@
 /* Visionneuse de photos : clic sur une photo → plein écran, zoom (molette, boutons, double-clic, pincement),
    déplacement au doigt/souris, flèches pour passer d'une photo à l'autre. */
 (function(){
- const SEL='.market-card img,.detail-gallery img,.sheep-card img,.animal img,.admin-listing img,img[data-zoom]';
+ const SEL='.sheep-gal img,.market-card img,.detail-gallery img,.sheep-card img,.animal img,.admin-listing img,img[data-zoom]';
  const css=document.createElement('style');
  css.textContent=`${SEL.split(',').join(',')}{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:100000;background:rgba(8,16,12,.94);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -43,7 +43,7 @@
   document.addEventListener('keydown',key);
  }
  function openFrom(el){
-  const grp=el.closest('.detail-gallery');const imgs=grp?[...grp.querySelectorAll('img')]:[el];
+  const grp=el.closest('.detail-gallery,.sheep-gal');const imgs=grp?[...grp.querySelectorAll('img')]:[el];
   list=imgs.map(x=>x.currentSrc||x.src);idx=Math.max(0,imgs.indexOf(el));
   if(!ov)build();show();
  }

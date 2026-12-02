@@ -18,5 +18,16 @@ window.RIMPhoto=(function(){
    return new File([blob],name,{type:'image/jpeg',lastModified:Date.now()});
   }catch(e){return file}
  }
- return{compress};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const list=a=>Array.isArray(a.photos)&&a.photos.length?a.photos.filter(Boolean):(a.photo_url?[a.photo_url]:[]);
+ /* Galerie d'un mouton : grande photo + petites vignettes ; un clic ouvre la visionneuse sur toutes les photos */
+ function gallery(a,alt,ph){
+  const l=list(a);if(!l.length)return ph||'';
+  const th=l.slice(1,6).map(u=>`<img loading="lazy" decoding="async" src="${esc(u)}" alt="${esc(alt)}">`).join('');
+  return `<div class="sheep-gal"><img loading="lazy" decoding="async" class="sg-main" src="${esc(l[0])}" alt="${esc(alt)}">${th?`<div class="sg-th">${th}</div>`:''}</div>`;
+ }
+ /* Colonne « photos » présente seulement si le script SQL 12 a été exécuté : on teste une fois. */
+ let probe=null;
+ function cols(db){return probe||(probe=db.from('rim_catalogue_public').select('photos').limit(1).then(r=>r.error?'':',photos',()=>''))}
+ return{compress,list,gallery,cols};
 })();

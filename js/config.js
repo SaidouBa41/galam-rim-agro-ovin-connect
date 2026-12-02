@@ -7,7 +7,7 @@ window.RIM_CONFIG = Object.freeze({
   key: 'sb_publishable_Xp3rhQbII8gAXxVaJPuRKg_bPEJBnCm',
   // Adresse de retour des emails de confirmation et de réinitialisation (doit se terminer par /).
   // Elle doit aussi figurer dans Supabase › Authentication › URL Configuration › Redirect URLs.
-  siteUrl: 'https://saidouba41.github.io/rim-agro-ovin-connect/',
+  siteUrl: 'https://saidouba41.github.io/galam-rim-agro-ovin-connect/',
   photoBucket: 'animal-photos',
   // Numéro WhatsApp de RIM AgroOvin, format international sans + ni espaces (ex. 22236000000). Vide = bouton masqué.
   whatsapp: '22241585404'
