@@ -307,3 +307,18 @@ html.is-ar input,html.is-ar textarea,html.is-ar select{text-align:right}
 html.is-ar input[type=email],html.is-ar input[type=tel],html.is-ar input[type=number]{direction:ltr;text-align:right}
 html.is-ar .sheep-wa{direction:rtl}
 html.is-ar .main-nav .space-link:first-of-type::before{content:"الفضاءات";left:auto;right:12px;letter-spacing:0;text-transform:none}
+
+@media(min-width:701px){
+ header{flex-wrap:wrap!important;row-gap:8px}
+ header .brandrow{width:100%}
+ header #langBtn{margin:0!important;padding:6px 12px!important;font-size:12px!important}
+ .main-nav{top:132px!important}
+}
+
+/* Cartes moutons : même style que l'espace client */
+.sheep-card{border-radius:20px!important;border:1px solid #e6ebe7!important;box-shadow:none!important;padding:12px!important;transition:box-shadow .18s,transform .18s}
+.sheep-card:hover{box-shadow:0 14px 30px #123e2a1c!important;transform:translateY(-2px)}
+.sheep-card .sg-main{border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:#f1f4f2}
+.sheep-card h3{margin:12px 4px 2px!important;color:#123e2a}
+.sheep-card button{border-radius:999px}
+#sheepSearch,.sheep-search input,#sheepSection input[type=search],#sheepSection input[type=text]{border-radius:999px!important;padding:11px 18px!important;border:1px solid #dfe7e1!important;background:#fff;margin:12px 0 16px}

@@ -72,6 +72,8 @@
  'Nom non renseigné':'الاسم غير مُدخل','Téléphone non renseigné':'الهاتف غير مُدخل','Client :':'الزبون :','Reste :':'المتبقي :','Validé :':'المؤكَّد :','Interne :':'داخلي :','Aucune commande.':'لا توجد طلبات.',
  'Recevoir les alertes par email':'تلقّي التنبيهات عبر البريد الإلكتروني','Nouveaux moutons, état de vos réservations.':'الأغنام الجديدة وحالة حجوزاتكم.',
  'Notifications sur ce téléphone':'إشعارات على هذا الهاتف','Reçues même quand le site est fermé.':'تصلكم حتى عندما يكون الموقع مغلقًا.','Activer':'تفعيل','Désactiver':'إيقاف',
+ 'Réservez en un clic. Les moutons « Exclusif clients » vous sont proposés en avant-première.':'احجزوا بنقرة واحدة. الأغنام «الحصرية للزبائن» تُعرض عليكم أولاً.',
+ 'Retour au portail':'العودة إلى البوابة',
  'Approuvées':'مقبولة','Rejetées':'مرفوضة','Vendues':'مباعة','Gratuit':'مجاني','Prix':'السعر','← Accueil':'الرئيسية →','Voir':'عرض','Voir les détails':'عرض التفاصيل','Ajouter aux favoris':'أضف إلى المفضلة','Retirer des favoris':'إزالة من المفضلة'
  };
  const norm=s=>String(s).replace(/\s+/g,' ').replace(/[’‘]/g,"'").trim();
