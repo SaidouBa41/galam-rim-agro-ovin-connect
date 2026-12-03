@@ -450,7 +450,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeListingDetails(
 /* Navigation mono-page : les rubriques sont affichées sans recharger le site. */
 (function(){
  const views={
-  home:['#homeSearch','#homeCards','#homeHow'],
+  home:['#homeSearch','#homeCards','#homeFarm','#homeHow'],
   market:['#marketplacePublic','#myFavorites'],
   sheep:['#sheepSection'],
   directory:['#professionalDirectory'],

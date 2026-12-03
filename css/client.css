@@ -81,3 +81,4 @@ html.is-ar .tab{text-align:right}
 .tab.portal-link{text-decoration:none;display:block}
 @media(min-width:701px){.tab.portal-link{margin-top:14px;color:#9fbcab;border-top:1px solid #1f4a35;border-radius:0 0 10px 10px}}
 @media(max-width:700px){.tab.portal-link{display:inline-block}}
+.sheep-ph{display:block;font-size:0;aspect-ratio:4/3;border-radius:14px;background:#f1f4f2 url(../icons/emblem.png) center/34% no-repeat}

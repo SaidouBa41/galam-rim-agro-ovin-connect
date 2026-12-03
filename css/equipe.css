@@ -40,3 +40,9 @@ body{background:#fff}.shell{display:flex;min-height:100vh;background:#fff}
 .ae-photos{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}.ae-ph{position:relative;width:92px}.ae-ph img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:2px solid #e1e9e3;display:block}.ae-ph.cover img{border-color:#176b42}
 .ae-ph .ae-tag{position:absolute;left:4px;top:4px;background:#176b42;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
 .ae-ph button{border:0;border-radius:8px;font-size:12px;padding:4px 6px;margin-top:4px;cursor:pointer;background:#eef3ef}.ae-ph .ae-x{position:absolute;right:4px;top:4px;margin:0;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;padding:0}
+
+/* Harmonisation avec le portail : barre d'icônes vert sombre */
+.rail{background:#0e2619;border-right:0}
+.rail-b{color:#9fbcab}.rail-b:hover{background:#17382a;color:#fff}
+.rail-b.active{background:#1f4a35;color:#fff;border-color:transparent;box-shadow:none}
+.rail-logo{background:#fcf8f3}

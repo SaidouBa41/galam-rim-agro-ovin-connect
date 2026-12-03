@@ -1,0 +1,5 @@
+PHOTOS DU SITE (remplaçables à tout moment, même nom de fichier)
+  accueil.jpg        -> photo à droite du bandeau d'accueil
+  carte-moutons.jpg  -> photo de la carte « Voir les moutons »
+  elevage-1/2/3.jpg  -> galerie « Notre élevage »
+Conseil : JPG, 1000 px de large environ, moins de 200 Ko. Si le fichier manque, un fond vert s'affiche.

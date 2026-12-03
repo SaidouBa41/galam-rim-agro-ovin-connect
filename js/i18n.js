@@ -74,6 +74,8 @@
  'Notifications sur ce téléphone':'إشعارات على هذا الهاتف','Reçues même quand le site est fermé.':'تصلكم حتى عندما يكون الموقع مغلقًا.','Activer':'تفعيل','Désactiver':'إيقاف',
  'Réservez en un clic. Les moutons « Exclusif clients » vous sont proposés en avant-première.':'احجزوا بنقرة واحدة. الأغنام «الحصرية للزبائن» تُعرض عليكم أولاً.',
  'Retour au portail':'العودة إلى البوابة',
+ 'Élevage ovin en Mauritanie':'تربية الأغنام في موريتانيا','Moutons sélectionnés, éleveurs et services de confiance, au même endroit.':'أغنام مختارة، ومربّون وخدمات موثوقة في مكان واحد.',
+ 'Notre élevage':'مزرعتنا','Quelques photos de nos animaux.':'بعض الصور لحيواناتنا.',
  'Approuvées':'مقبولة','Rejetées':'مرفوضة','Vendues':'مباعة','Gratuit':'مجاني','Prix':'السعر','← Accueil':'الرئيسية →','Voir':'عرض','Voir les détails':'عرض التفاصيل','Ajouter aux favoris':'أضف إلى المفضلة','Retirer des favoris':'إزالة من المفضلة'
  };
  const norm=s=>String(s).replace(/\s+/g,' ').replace(/[’‘]/g,"'").trim();
