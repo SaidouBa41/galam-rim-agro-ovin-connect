@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr"><head><!--rim-build--><script>(function(){var B="20261205-083955";try{var u=new URL(location.href);fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidentialité · RIM AgroOvin</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--green:#176b42;--bg:#f3f6f4;--text:#1d2a23;--muted:#68776e;--line:#e1e9e3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand img{border-radius:8px}.brand small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.lang button,.back{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:8px 14px;font:600 .92rem inherit;cursor:pointer;text-decoration:none}
+.lang button.on{background:var(--green);color:#fff;border-color:var(--green)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 50px}
+article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+h1{margin:0 0 6px;font-size:1.6rem;color:var(--green)}h2{font-size:1.1rem;margin:24px 0 6px}
+.date{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.hidden{display:none}.back{display:inline-block;margin-top:20px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+</style></head><body>
+<header><div class="brand"><img src="../icons/emblem.png" alt="" width="42" height="38"><div>RIM AgroOvin<small>Élever aujourd’hui, nourrir demain</small></div></div>
+<div class="lang"><button id="bFr" class="on" type="button">Français</button> <button id="bAr" type="button">العربية</button></div></header>
+<main>
+<article id="fr" lang="fr">
+<h1>Confidentialité et vos données</h1>
+<p class="date">Dernière mise à jour : 5 décembre 2026</p>
+<h2>Le comptage des visites</h2>
+<p>RIM AgroOvin compte le nombre de visites sur ce site pour savoir ce qui intéresse nos visiteurs. Ce comptage est anonyme : il repose sur un identifiant aléatoire stocké dans votre navigateur, sans nom, sans email et sans adresse IP.</p>
+<h2>Les informations de votre compte</h2>
+<p>Les informations que vous nous donnez en créant un compte (nom, numéro WhatsApp, ville) servent uniquement à gérer vos réservations et à vous contacter. Nous ne les vendons pas.</p>
+<h2>Supprimer votre compte</h2>
+<p>Pour demander la suppression de votre compte, contactez-nous <a id="waFr" href="#">sur WhatsApp</a>.</p>
+</article>
+<article id="ar" class="hidden" lang="ar" dir="rtl">
+<h1>الخصوصية وبياناتكم</h1>
+<p class="date">آخر تحديث : 5 ديسمبر 2026</p>
+<h2>إحصاء الزيارات</h2>
+<p>تقوم RIM AgroOvin بإحصاء عدد زيارات هذا الموقع لمعرفة ما يهمّ زوّارنا. هذا الإحصاء مجهول الهوية : يعتمد على معرّف عشوائي يُحفظ في متصفحكم، دون اسم ولا بريد إلكتروني ولا عنوان IP.</p>
+<h2>معلومات حسابكم</h2>
+<p>المعلومات التي تقدمونها عند إنشاء حساب (الاسم، رقم الواتساب، المدينة) تُستعمل فقط لتدبير حجوزاتكم والتواصل معكم. نحن لا نبيعها لأي جهة.</p>
+<h2>حذف الحساب</h2>
+<p>لطلب حذف حسابكم، تواصلوا معنا <a id="waAr" href="#">عبر الواتساب</a>.</p>
+</article>
+<a class="back" href="../index.html" id="back">← Retour au site</a>
+</main>
+<footer>RIM AgroOvin Connect</footer>
+<script src="../js/config.js?v=20261205-083955"></script>
+<script>
+(function(){
+ var fr=document.getElementById('fr'),ar=document.getElementById('ar'),bF=document.getElementById('bFr'),bA=document.getElementById('bAr'),back=document.getElementById('back');
+ function show(l){var isAr=l==='ar';fr.classList.toggle('hidden',isAr);ar.classList.toggle('hidden',!isAr);bF.classList.toggle('on',!isAr);bA.classList.toggle('on',isAr);
+  document.documentElement.lang=l;back.textContent=isAr?'← العودة إلى الموقع':'← Retour au site';try{localStorage.setItem('rimLang',l)}catch(e){}}
+ bF.onclick=function(){show('fr')};bA.onclick=function(){show('ar')};
+ var wa=(window.RIM_CONFIG&&RIM_CONFIG.whatsapp)||'';
+ ['waFr','waAr'].forEach(function(id){var a=document.getElementById(id);if(wa)a.href='https://wa.me/'+wa;else a.removeAttribute('href')});
+ var l='fr';try{l=localStorage.getItem('rimLang')==='ar'?'ar':'fr'}catch(e){}show(l);
+})();
+</script></body></html>
