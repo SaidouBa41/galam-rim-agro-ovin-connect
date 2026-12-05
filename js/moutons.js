@@ -7,6 +7,8 @@
  const lab={pending:'En attente',confirmed:'Confirmée',refused:'Refusée',preparing:'Préparation',ready:'Prête au retrait',delivering:'En livraison',completed:'Terminée',cancelled:'Annulée'};
  const active=()=>!!(member&&member.status==='approved'&&(!member.expires_at||new Date(member.expires_at)>new Date()));
  function msg(t,err){const m=el('sheepMsg');m.innerHTML=t?`<div class="status ${err?'err':''}" style="display:block">${esc(t)}</div>`:''}
+ let HEALTH={};
+ function healthLine(id){const o=HEALTH[id];if(!o)return '';const L={'Vaccination':'Vacciné','Déparasitage':'Déparasité','Consultation vétérinaire':'Contrôle vétérinaire'};const f=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR');const parts=Object.keys(L).filter(k=>o[k]).map(k=>L[k]+' le '+f(o[k]));return parts.length?'<p class="small" style="color:#176b42">✅ '+parts.join(' · ')+'</p>':''}
  async function load(){
   const {data:s}=await db.auth.getSession();user=s.session?.user||null;
   const PH=await RIMPhoto.cols(db);const pub=await db.from('rim_catalogue_public').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,reserved'+PH).order('created_at',{ascending:false});
@@ -19,6 +21,7 @@
    member=mb.data||null;orders=od.data||[];
   }
   list=[...map.values()].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+  HEALTH={};try{const hh=await db.rpc('rim_catalogue_health');(hh.data||[]).forEach(x=>{const o=HEALTH[x.animal_id]=HEALTH[x.animal_id]||{};if(!o[x.health_type])o[x.health_type]=x.record_date})}catch(e){}
   render();
  }
  function box(){
@@ -34,7 +37,7 @@
   const ask=el('askClient');if(ask)ask.onclick=async()=>{const {error}=await db.rpc('rim_request_membership');if(error)msg(error.message,true);else{msg('Demande envoyée. Elle sera examinée par RIM AgroOvin.');load()}};
   const q=(el('sheepSearch').value||'').toLowerCase();
   const rows=list.filter(a=>`${a.animal_code} ${a.breed||''} ${a.sex||''}`.toLowerCase().includes(q));
-  el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card${a.reserved?' reserved':''}">${RIMPhoto.gallery(a,'Mouton '+a.animal_code,'<div class="sheep-ph">🐑</div>')}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''} ${a.reserved?'<span class="sheep-tag sheep-res">Réservé</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p><div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${(a.public_price==null||a.reserved)?'disabled':''}>${a.reserved?'Déjà réservé':'Réserver'}</button></div>${wa(a)}</article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';
+  el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card${a.reserved?' reserved':''}">${RIMPhoto.gallery(a,'Mouton '+a.animal_code,'<div class="sheep-ph">🐑</div>')}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''} ${a.reserved?'<span class="sheep-tag sheep-res">Réservé</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p>${healthLine(a.id)}<div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${(a.public_price==null||a.reserved)?'disabled':''}>${a.reserved?'Déjà réservé':'Réserver'}</button></div>${wa(a)}</article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';
   el('sheepOrders').innerHTML=!user?'':'<h3>Mes réservations</h3>'+(orders.length?orders.map(o=>`<div class="sheep-o"><span><b>${esc(o.animal_code_snapshot)}</b> · ${money(o.price_snapshot)} · ${new Date(o.created_at).toLocaleDateString('fr-FR')}</span><span><span class="sheep-tag">${lab[o.status]||esc(o.status)}</span> ${o.status==='pending'?`<button type="button" class="secondary" data-cancel="${o.id}" style="margin:0 0 0 6px;padding:6px 10px">Annuler</button>`:''}</span></div>`).join(''):'<p class="small">Aucune réservation pour le moment.</p>');
  }
  async function reserve(id){
