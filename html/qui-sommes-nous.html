@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><!--rim-build--><script>(function(){var B="20261205-094925";try{var u=new URL(location.href);fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qui sommes-nous · RIM AgroOvin</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--green:#176b42;--bg:#f3f6f4;--text:#1d2a23;--muted:#68776e;--line:#e1e9e3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand img{border-radius:8px}.brand small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.lang button,.back,.btn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:8px 14px;font:600 .92rem inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.lang button.on,.btn{background:var(--green);color:#fff;border-color:var(--green)}
+.hero{height:260px;background:#2c3a30 url(../img/accueil.jpg) center/cover;position:relative;display:flex;align-items:flex-end}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(10,40,25,.78))}
+.hero div{position:relative;z-index:1;max-width:820px;margin:0 auto;width:100%;padding:0 18px 22px;color:#fff}
+.hero h1{margin:0;font-size:2rem}.hero p{margin:4px 0 0;opacity:.92}
+main{max-width:820px;margin:0 auto;padding:22px 18px 50px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:1.2rem;color:var(--green)}p{margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.grid div{background:var(--bg);border-radius:12px;padding:12px 14px}.grid b{display:block;color:var(--green)}
+.founder{display:flex;gap:20px;align-items:center}.founder img{width:150px;height:190px;object-fit:cover;object-position:top;border-radius:14px;flex:none}
+.hidden{display:none}.cta{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.founder{flex-direction:column;text-align:center}.hero{height:200px}.hero h1{font-size:1.6rem}}
+</style></head><body>
+<header><div class="brand"><img src="../icons/emblem.png" alt="" width="42" height="38"><div>RIM AgroOvin<small>Élever aujourd’hui, nourrir demain</small></div></div>
+<div class="lang"><button id="bFr" class="on" type="button">Français</button> <button id="bAr" type="button">العربية</button></div></header>
+<div class="hero"><div><h1 id="hT">Qui sommes-nous ?</h1><p id="hS">Bienvenue chez RIM AgroOvin, une entreprise agro-pastorale du Guidimakha.</p></div></div>
+<main>
+<div id="fr" lang="fr">
+<section><h2>Notre histoire</h2>
+<p>RIM AgroOvin est née d’un constat simple : dans le Guidimakha, et particulièrement à Sélibabi, trouver de la viande de qualité n’est pas toujours facile. Ni les moutons, ni les bovins, ni les caprins.</p>
+<p>De ce constat est venue une idée d’entreprise : élever nous-mêmes des animaux, dès le plus jeune âge, avec soin. Chez nous, les animaux sont bien traités, bien entretenus et bien nourris. Au bout du parcours, vous obtenez un mouton, un bœuf ou une chèvre de qualité.</p></section>
+<section><h2>Ce que nous faisons</h2>
+<div class="grid">
+<div><b>Engraissement</b>Moutons, bovins, caprins et autres animaux.</div>
+<div><b>Élevage complet</b>Un élevage suivi, qui ne se limite pas à l’engraissement.</div>
+<div><b>Formations</b>Nous partageons ce que nous apprenons sur le terrain.</div>
+<div><b>Transformation</b>Nous comptons nous y lancer prochainement.</div>
+<div><b>Agriculture</b>Nous associons l’élevage et l’agriculture.</div>
+<div><b>Valorisation</b>Compost naturel et biogaz, pour créer de la valeur à partir de l’élevage.</div></div></section>
+<section><h2>Où nous trouver</h2><p>RIM AgroOvin est installée dans le Guidimakha, à Sélibabi.</p></section>
+<section><h2>Le fondateur</h2>
+<div class="founder"><img src="../img/fondateur.jpg" alt="Saïdou Mahmoud Ba, fondateur de RIM AgroOvin" width="150" height="190">
+<div><b>Saïdou Mahmoud Ba</b><p>Jeune entrepreneur, fondateur de RIM AgroOvin. Il a lancé l’entreprise pour rendre une viande de qualité plus accessible dans sa région.</p></div></div></section>
+<section><h2>Nous contacter</h2><p>Écrivez-nous sur WhatsApp ou par email : <a href="mailto:rimagro.ovin.elevage@gmail.com">rimagro.ovin.elevage@gmail.com</a></p>
+<div class="cta"><a class="btn" id="waFr" href="#">Nous écrire sur WhatsApp</a></div></section>
+</div>
+<div id="ar" class="hidden" lang="ar" dir="rtl">
+<section><h2>قصتنا</h2>
+<p>وُلدت RIM AgroOvin من ملاحظة بسيطة : في إقليم كيدي ماغا، وخاصة في سيلبابي، ليس من السهل دائماً الحصول على لحوم ذات جودة، سواء من الأغنام أو الأبقار أو الماعز.</p>
+<p>ومن هذه الملاحظة جاءت فكرة المشروع : أن نربّي الحيوانات بأنفسنا منذ صغرها بعناية. عندنا تُعامَل الحيوانات معاملة حسنة، وتُرعى جيداً وتُغذّى جيداً. وفي النهاية تحصلون على خروف أو بقرة أو ماعز ذات جودة.</p></section>
+<section><h2>ماذا نفعل</h2>
+<div class="grid">
+<div><b>التسمين</b>الأغنام والأبقار والماعز وحيوانات أخرى.</div>
+<div><b>تربية متكاملة</b>تربية متابَعة لا تقتصر على التسمين.</div>
+<div><b>التكوين</b>نشارك ما نتعلمه في الميدان.</div>
+<div><b>التحويل</b>ننوي الانطلاق فيه قريباً.</div>
+<div><b>الزراعة</b>نجمع بين التربية والزراعة.</div>
+<div><b>التثمين</b>سماد طبيعي وغاز حيوي، لخلق قيمة انطلاقاً من التربية.</div></div></section>
+<section><h2>أين تجدوننا</h2><p>تقع RIM AgroOvin في إقليم كيدي ماغا، في سيلبابي.</p></section>
+<section><h2>المؤسس</h2>
+<div class="founder"><img src="../img/fondateur.jpg" alt="سعيدو محمود با، مؤسس RIM AgroOvin" width="150" height="190">
+<div><b>سعيدو محمود با</b><p>رائد أعمال شاب، مؤسس RIM AgroOvin. أطلق المشروع ليجعل اللحوم ذات الجودة في متناول الجميع في منطقته.</p></div></div></section>
+<section><h2>تواصلوا معنا</h2><p>راسلونا عبر الواتساب أو البريد الإلكتروني : <a href="mailto:rimagro.ovin.elevage@gmail.com" dir="ltr">rimagro.ovin.elevage@gmail.com</a></p>
+<div class="cta"><a class="btn" id="waAr" href="#">راسلونا عبر الواتساب</a></div></section>
+</div>
+<a class="back" href="../index.html" id="back">← Retour au site</a>
+</main>
+<footer>RIM AgroOvin Connect</footer>
+<script src="../js/config.js?v=20261205-094925"></script>
+<script>
+(function(){
+ var fr=document.getElementById('fr'),ar=document.getElementById('ar'),bF=document.getElementById('bFr'),bA=document.getElementById('bAr'),back=document.getElementById('back');
+ function show(l){var a=l==='ar';fr.classList.toggle('hidden',a);ar.classList.toggle('hidden',!a);bF.classList.toggle('on',!a);bA.classList.toggle('on',a);
+  document.documentElement.lang=l;document.title=a?'من نحن · RIM AgroOvin':'Qui sommes-nous · RIM AgroOvin';
+  document.getElementById('hT').textContent=a?'من نحن ؟':'Qui sommes-nous ?';
+  document.getElementById('hS').textContent=a?'مرحباً بكم في RIM AgroOvin، مؤسسة زراعية رعوية في إقليم كيدي ماغا.':'Bienvenue chez RIM AgroOvin, une entreprise agro-pastorale du Guidimakha.';
+  back.textContent=a?'← العودة إلى الموقع':'← Retour au site';try{localStorage.setItem('rimLang',l)}catch(e){}}
+ bF.onclick=function(){show('fr')};bA.onclick=function(){show('ar')};
+ var wa=(window.RIM_CONFIG&&RIM_CONFIG.whatsapp)||'';
+ ['waFr','waAr'].forEach(function(id){var a=document.getElementById(id);if(wa)a.href='https://wa.me/'+wa;else a.style.display='none'});
+ var l='fr';try{l=localStorage.getItem('rimLang')==='ar'?'ar':'fr'}catch(e){}show(l);
+})();
+</script></body></html>

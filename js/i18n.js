@@ -5,7 +5,7 @@
    d'ajouter une ligne  'texte français':'النص العربي'  dans AR. */
 (function(){
  const AR={
- 'Accueil':'الرئيسية','Confidentialité':'الخصوصية','Annuaire':'الدليل','Marketplace':'السوق','Marché':'السوق','Moutons':'الأغنام','Services':'الخدمات','Messagerie':'الرسائل',
+ 'Accueil':'الرئيسية','Confidentialité':'الخصوصية','Qui sommes-nous':'من نحن','Annuaire':'الدليل','Marketplace':'السوق','Marché':'السوق','Moutons':'الأغنام','Services':'الخدمات','Messagerie':'الرسائل',
  'Mon espace':'حسابي','Espace client':'فضاء الزبائن','Espace équipe':'فضاء الفريق','Annonces':'الإعلانات','Mes favoris':'مفضلتي','Mes réservations':'حجوزاتي',
  'Mes notifications & suivi':'إشعاراتي ومتابعتي','Menu':'القائمة','Fermer':'إغلاق','Plus':'المزيد','Navigation principale':'التنقل الرئيسي','Navigation rapide':'تنقل سريع',
  'Se connecter / S’inscrire':'تسجيل الدخول / إنشاء حساب','Se connecter':'تسجيل الدخول','Se déconnecter':'تسجيل الخروج','Connexion':'تسجيل الدخول','Créer un compte':'إنشاء حساب',
