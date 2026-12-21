@@ -48,3 +48,13 @@ body{background:#fff}.shell{display:flex;min-height:100vh;background:#fff}
 .rail-logo{background:#fcf8f3}
 
 .act-bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding:10px 4px;overflow-x:auto}.act-bar{flex:1 0 34px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}.act-bar i{display:block;width:100%;max-width:34px;background:var(--green);border-radius:6px 6px 0 0;min-height:6px}.act-bar b{font-size:12px}.act-bar small{font-size:10px;color:var(--muted)}
+
+/* ===== V30 — PALETTE VERT + BLANC + DORÉ (identité RIM AgroOvin) =====
+   Vert profond #0f3d24 / #14502f · Blanc #fff (fond #fbfaf6) · Doré #c9a24d (foncé #8a6b1f, doux #f6edd4) */
+:root{--rim-green-dark:#0f3d24;--rim-green:#14502f;--rim-green-mid:#1d6b41;--rim-gold:#c9a24d;--rim-gold-dark:#8a6b1f;--rim-gold-soft:#f6edd4;--rim-gold-line:#e6d6ab;--rim-white:#fff;--rim-page:#fbfaf6}
+:root{--green:#14502f;--bg:#fbfaf6;--line:#ece4cf}
+.side{background:#0f3d24;border-right:3px solid #c9a24d}.brand small{color:#f0e2bb}
+.rail{background:#fbfaf6;border-right-color:#e6d6ab}
+.rail-logo{background:#0f3d24}
+.rail-b.active{color:#14502f;border-color:#c9a24d;box-shadow:0 2px 8px #8a6b1f1a}
+.rail-b:hover{background:#f6edd4}

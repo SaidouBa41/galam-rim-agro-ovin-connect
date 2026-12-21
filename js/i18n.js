@@ -8,7 +8,7 @@
  'Accueil':'الرئيسية','Confidentialité':'الخصوصية','Qui sommes-nous':'من نحن','Annuaire':'الدليل','Marketplace':'السوق','Marché':'السوق','Moutons':'الأغنام','Services':'الخدمات','Messagerie':'الرسائل',
  'Mon espace':'حسابي','Espace client':'فضاء الزبائن','Espace équipe':'فضاء الفريق','Annonces':'الإعلانات','Mes favoris':'مفضلتي','Mes réservations':'حجوزاتي',
  'Mes notifications & suivi':'إشعاراتي ومتابعتي','Menu':'القائمة','Fermer':'إغلاق','Plus':'المزيد','Navigation principale':'التنقل الرئيسي','Navigation rapide':'تنقل سريع',
- 'Se connecter / S’inscrire':'تسجيل الدخول / إنشاء حساب','Se connecter':'تسجيل الدخول','Se déconnecter':'تسجيل الخروج','Connexion':'تسجيل الدخول','Créer un compte':'إنشاء حساب',
+ 'Se connecter / S’inscrire':'تسجيل الدخول / إنشاء حساب','Se connecter':'تسجيل الدخول','Supprimer mon compte':'حذف حسابي','Se déconnecter':'تسجيل الخروج','Connexion':'تسجيل الدخول','Créer un compte':'إنشاء حساب',
  'Créer mon compte':'إنشاء حسابي','Créez votre compte':'أنشئ حسابك','Session ouverte :':'جلسة مفتوحة :','Email':'البريد الإلكتروني','Mot de passe':'كلمة المرور','Mot de passe oublié ?':'نسيت كلمة المرور؟',
  'Nom complet':'الاسم الكامل','Téléphone':'الهاتف','Ville':'المدينة','Description':'الوصف','Envoyer':'إرسال','Actualiser':'تحديث','Rechercher':'بحث','Rechercher →':'بحث ←',
  'Bonjour 👋 Bienvenue chez RIM AgroOvin':'مرحبًا 👋 أهلاً بكم في RIM AgroOvin','Que cherchez-vous ? Un mouton, un service, un éleveur…':'عمّ تبحث؟ خروف، خدمة، مربٍّ…',

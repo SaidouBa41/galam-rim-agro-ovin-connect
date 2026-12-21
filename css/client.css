@@ -82,3 +82,12 @@ html.is-ar .tab{text-align:right}
 @media(min-width:701px){.tab.portal-link{margin-top:14px;color:#9fbcab;border-top:1px solid #1f4a35;border-radius:0 0 10px 10px}}
 @media(max-width:700px){.tab.portal-link{display:inline-block}}
 .sheep-ph{display:block;font-size:0;aspect-ratio:4/3;border-radius:14px;background:#f1f4f2 url(../icons/emblem.png) center/34% no-repeat}
+
+/* ===== V30 — PALETTE VERT + BLANC + DORÉ (identité RIM AgroOvin) =====
+   Vert profond #0f3d24 / #14502f · Blanc #fff (fond #fbfaf6) · Doré #c9a24d (foncé #8a6b1f, doux #f6edd4) */
+:root{--rim-green-dark:#0f3d24;--rim-green:#14502f;--rim-green-mid:#1d6b41;--rim-gold:#c9a24d;--rim-gold-dark:#8a6b1f;--rim-gold-soft:#f6edd4;--rim-gold-line:#e6d6ab;--rim-white:#fff;--rim-page:#fbfaf6}
+:root{--g:#14502f;--dark:#0f3d24;--bg:#fbfaf6;--line:#ece4cf}
+header{border-bottom:3px solid #c9a24d}header small{color:#f0e2bb}
+.hero{background:linear-gradient(120deg,#0f3d24,#14502f);color:#fff;border-bottom:3px solid #c9a24d}
+.tab{border-color:#e6d6ab}.tab.active{background:#0f3d24;border-color:#c9a24d;box-shadow:inset 0 -3px 0 #c9a24d}
+.pane{border-color:#ece4cf}

@@ -345,3 +345,58 @@ html.is-ar .home-banner{text-align:right}
 .farm-gal img{width:100%!important;height:230px!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:16px;cursor:zoom-in;background:#e9efe9}
 .farm-gal img:nth-child(1){object-position:50% 78%}.farm-gal img:nth-child(2){object-position:50% 72%}.farm-gal img:nth-child(3){object-position:50% 60%}
 @media(max-width:700px){.farm-gal{grid-template-columns:1fr 1fr}.farm-gal img:first-child{grid-column:1/-1}.farm-gal img{height:170px!important}}
+
+/* ===== V30 — PALETTE VERT + BLANC + DORÉ (identité RIM AgroOvin) =====
+   Vert profond #0f3d24 / #14502f · Blanc #fff (fond #fbfaf6) · Doré #c9a24d (foncé #8a6b1f, doux #f6edd4) */
+:root{--rim-green-dark:#0f3d24;--rim-green:#14502f;--rim-green-mid:#1d6b41;--rim-gold:#c9a24d;--rim-gold-dark:#8a6b1f;--rim-gold-soft:#f6edd4;--rim-gold-line:#e6d6ab;--rim-white:#fff;--rim-page:#fbfaf6}
+:root{--green:#14502f;--green2:#1d6b41;--bg:#fbfaf6;--sand:#f6edd4}
+body{background:#fbfaf6}
+header{background:linear-gradient(110deg,#0f3d24,#14502f);border-bottom:3px solid #c9a24d;box-shadow:0 6px 20px #0f3d2422}
+.tagline{color:#f0e2bb}
+.hero,.hero-compact{background:linear-gradient(120deg,#0f3d24 0%,#14502f 75%,#1d6b41)}
+.hero-kicker{color:#e6c97a}
+.hero-link.primary{background:#c9a24d;color:#0f3d24}
+.hero-link.outline{border-color:#e6c97a99}
+.home-banner .hb-txt::before{content:"";display:block;width:56px;height:4px;border-radius:3px;background:#c9a24d;margin-bottom:12px}
+.home-hello,.home-title{color:#0f3d24}
+.home-block>.home-title{color:#14502f}
+.home-searchbox{border-color:#e6d6ab;box-shadow:0 8px 30px #8a6b1f14}
+.hs-chips button{background:#fff;color:#14502f;border:1px solid #e6d6ab}
+.hs-chips button:hover{background:#f6edd4}
+.hs-go{background:#c9a24d;color:#0f3d24}
+.hs-go:hover{background:#d4b062}
+.hc-art{background:#edf5ee!important}
+.hc-art.t-gold,.hc-art.t-sand{background:#f6edd4!important}
+.home-card{border-color:#ece4cf}
+.home-card.feat{border-color:#c9a24d;background:#fff}
+.home-card:hover{box-shadow:0 14px 30px #8a6b1f1c}
+.hc-btn{border-color:#e6d6ab}
+.home-card:hover .hc-btn{background:#14502f;border-color:#14502f}
+.home-steps b{background:#c9a24d;color:#0f3d24}
+.home-steps li{border-color:#ece4cf}
+.home-client{background:linear-gradient(120deg,#0f3d24,#14502f);border:1px solid #c9a24d55}
+.home-client .hero-kicker{color:#e6c97a}
+.card,.market-card,.directory-card,.service-card{border-color:#ece4cf}
+.card h2,h2{color:#14502f}
+button{background:#14502f}button:hover{background:#1d6b41}
+button.secondary{background:#fff;color:#14502f;border:1px solid #e0cf9f;box-shadow:none}
+button.secondary:hover{background:#f6edd4}
+.main-nav{border-color:#ece4cf}
+.main-nav button{background:#f7f4ea;color:#14502f}
+.main-nav button[aria-current="page"]{background:#14502f;color:#fff;box-shadow:inset 0 -3px 0 #c9a24d}
+.sessionbar{background:#fff;border:1px solid #e6d6ab}
+.mobile-bottom-nav{border-top:2px solid #c9a24d}
+.mobile-bottom-nav button[aria-current="page"]{background:#f6edd4;color:#0f3d24}
+.mobile-menu-toggle{background:#14502f}
+footer{border-top:2px solid #e6d6ab;color:#6a6a58}
+.favorite-btn{background:#f6edd4;color:#6b5217}
+/* V30 — ordinateur : menu latéral vert profond, liseré doré sur l'élément actif */
+@media(min-width:701px){
+ body{background:#0f3d24}
+ header{background:transparent;border-bottom:0;box-shadow:none}
+ header .tagline{color:#e6d6ab}
+ .main-nav button{background:transparent!important;box-shadow:none}
+ .main-nav button[aria-current="page"]{background:#1f4a35!important;box-shadow:inset 3px 0 0 #c9a24d}
+ .main-nav .space-link:hover,.main-nav button:hover{background:#17482e!important}
+ footer{border-top:0}
+}

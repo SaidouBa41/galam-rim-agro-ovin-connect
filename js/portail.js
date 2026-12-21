@@ -279,6 +279,26 @@ detectRecoveryLink();
 
 $("logoutBtn").addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error){alert(error.message);return}signedOut()});
 
+// SUPPRESSION DU COMPTE (exigée par les stores) : confirmation écrite puis fonction sécurisée côté base
+$("deleteAccountBtn").addEventListener("click",async()=>{
+ let ar=false;try{ar=localStorage.getItem("rimLang")==="ar"}catch(e){}
+ const word=ar?"حذف":"SUPPRIMER";
+ const ask=ar?"سيتم حذف حسابكم وبياناتكم نهائياً. للتأكيد اكتبوا : "+word:"Votre compte et vos données seront supprimés définitivement. Pour confirmer, tapez : "+word;
+ const typed=(prompt(ask)||"").trim();
+ if(typed.toUpperCase()!==word.toUpperCase())return;
+ const btn=$("deleteAccountBtn");btn.disabled=true;
+ const {error}=await supabaseClient.rpc("rim_delete_my_account");
+ btn.disabled=false;
+ if(error){
+  const m=error.message||"";
+  if(m.indexOf("COMMANDE")>=0)alert(ar?"لديكم حجز جارٍ. ألغوه أو انتظروا انتهاءه قبل حذف الحساب.":m.replace(/^COMMANDE : /,""));
+  else if(m.indexOf("EQUIPE")>=0)alert(ar?"على أعضاء الفريق طلب الحذف من المسؤول.":m.replace(/^EQUIPE : /,""));
+  else alert((ar?"تعذّر حذف الحساب : ":"Suppression impossible : ")+m);
+  return}
+ try{await supabaseClient.auth.signOut()}catch(e){}
+ signedOut();alert(ar?"تم حذف حسابكم.":"Votre compte a été supprimé.");
+});
+
 // ESPACE ADMIN : vérification du rôle via table admin_roles
 async function checkAdminRole(user){
  const {data,error}=await supabaseClient.from("admin_roles").select("role").eq("user_id",user.id).maybeSingle();
