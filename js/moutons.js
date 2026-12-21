@@ -1,11 +1,15 @@
 /* Espace public : catalogue des moutons, réservation et suivi pour tout membre connecté.
    Les moutons « clients d'abord » ne sont renvoyés par la base qu'aux clients validés. */
 (function(){
- const db=supabaseClient;let user=null,member=null,list=[],orders=[];
+ const db=supabaseClient;let user=null,member=null,acc=null,list=[],orders=[];
  const el=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=n=>Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:0})+' MRU';
  const lab={pending:'En attente',confirmed:'Confirmée',refused:'Refusée',preparing:'Préparation',ready:'Prête au retrait',delivering:'En livraison',completed:'Terminée',cancelled:'Annulée'};
- const active=()=>!!(member&&member.status==='approved'&&(!member.expires_at||new Date(member.expires_at)>new Date()));
+ const active=()=>acc&&typeof acc.eligible==='boolean'?acc.eligible:!!(member&&member.status==='approved'&&(!member.expires_at||new Date(member.expires_at)>new Date()));
+ const ruleTxt=()=>{if(!acc)return 'Les moutons exclusifs sont réservés aux clients.';const n=acc.min_purchases,k=acc.purchases||0,sub='un abonnement client'+(acc.subscription_price!=null?' ('+Number(acc.subscription_price).toLocaleString('fr-FR')+' MRU pour '+acc.subscription_months+' mois)':'');
+  if(acc.mode==='purchases')return `Les moutons exclusifs sont réservés aux clients ayant terminé ${n} achat${n>1?'s':''}. Vous en avez ${k}${k<n?' : il vous en manque '+(n-k):''}.`;
+  if(acc.mode==='subscription')return `Les moutons exclusifs sont réservés aux abonnés : il faut ${sub}.`;
+  return `Les moutons exclusifs sont réservés aux clients : ${n} achat${n>1?'s':''} terminé${n>1?'s':''} (vous en avez ${k}) ou ${sub}.`};
  function msg(t,err){const m=el('sheepMsg');m.innerHTML=t?`<div class="status ${err?'err':''}" style="display:block">${esc(t)}</div>`:''}
  let HEALTH={};
  function healthLine(id){const o=HEALTH[id];if(!o)return '';const L={'Vaccination':'Vacciné','Déparasitage':'Déparasité','Consultation vétérinaire':'Contrôle vétérinaire'};const f=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR');const parts=Object.keys(L).filter(k=>o[k]).map(k=>L[k]+' le '+f(o[k]));return parts.length?'<p class="small" style="color:#176b42">✅ '+parts.join(' · ')+'</p>':''}
@@ -14,9 +18,10 @@
   const PH=await RIMPhoto.cols(db);const pub=await db.from('rim_catalogue_public').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,reserved'+PH).order('created_at',{ascending:false});
   if(pub.error){el('sheepGrid').innerHTML='<p class="small">Catalogue indisponible pour le moment.</p>';return}
   const map=new Map((pub.data||[]).map(a=>[a.id,{...a,exclusive:false}]));
-  member=null;orders=[];
+  member=null;acc=null;orders=[];
   if(user){
-   const [cl,mb,od]=await Promise.all([db.from('rim_catalogue_clients').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,clients_only,reserved'+PH),db.from('rim_client_memberships').select('*').eq('user_id',user.id).maybeSingle(),db.from('rim_client_orders').select('*').eq('client_id',user.id).order('created_at',{ascending:false})]);
+   const [cl,mb,od,ai]=await Promise.all([db.from('rim_catalogue_clients').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,clients_only,reserved'+PH),db.from('rim_client_memberships').select('*').eq('user_id',user.id).maybeSingle(),db.from('rim_client_orders').select('*').eq('client_id',user.id).order('created_at',{ascending:false}),db.rpc('rim_access_info')]);
+   acc=ai&&!ai.error?ai.data:null;
    (cl.data||[]).forEach(a=>map.set(a.id,{...a,exclusive:!!a.clients_only}));
    member=mb.data||null;orders=od.data||[];
   }
@@ -29,7 +34,7 @@
   if(active())return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs. <a href="html/client.html">Ouvrir l’espace client →</a></div>';
   const st=member&&member.status;
   if(st==='pending')return '<div class="notice">⏳ Votre demande pour devenir client est en cours d’examen. Vous pouvez déjà réserver les moutons publics.</div>';
-  return '<div class="notice">Vous pouvez réserver les moutons publics. Les moutons exclusifs sont réservés aux clients. <button type="button" id="askClient" class="secondary" style="margin:6px 0 0">Demander à devenir client</button></div>';
+  return '<div class="notice">Vous pouvez réserver les moutons publics. '+esc(ruleTxt())+(acc&&acc.mode==='purchases'?'':' <button type="button" id="askClient" class="secondary" style="margin:6px 0 0">Demander l’abonnement client</button>')+'</div>';
  }
  const wa=a=>{const n=String(window.RIM_CONFIG.whatsapp||'').replace(/\D/g,'');if(!n)return '';const t=`Bonjour RIM AgroOvin, je suis intéressé par le mouton ${a.animal_code}${a.breed?' ('+a.breed+')':''}.`;return `<a class="sheep-wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(t)}">💬 Écrire sur WhatsApp</a>`};
  function render(){
