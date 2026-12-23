@@ -6,10 +6,7 @@
  const money=n=>Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:0})+' MRU';
  const lab={pending:'En attente',confirmed:'Confirmée',refused:'Refusée',preparing:'Préparation',ready:'Prête au retrait',delivering:'En livraison',completed:'Terminée',cancelled:'Annulée'};
  const active=()=>acc&&typeof acc.eligible==='boolean'?acc.eligible:!!(member&&member.status==='approved'&&(!member.expires_at||new Date(member.expires_at)>new Date()));
- const ruleTxt=()=>{if(!acc)return 'Les moutons exclusifs sont réservés aux clients.';const n=acc.min_purchases,k=acc.purchases||0,sub='un abonnement client'+(acc.subscription_price!=null?' ('+Number(acc.subscription_price).toLocaleString('fr-FR')+' MRU pour '+acc.subscription_months+' mois)':'');
-  if(acc.mode==='purchases')return `Les moutons exclusifs sont réservés aux clients ayant terminé ${n} achat${n>1?'s':''}. Vous en avez ${k}${k<n?' : il vous en manque '+(n-k):''}.`;
-  if(acc.mode==='subscription')return `Les moutons exclusifs sont réservés aux abonnés : il faut ${sub}.`;
-  return `Les moutons exclusifs sont réservés aux clients : ${n} achat${n>1?'s':''} terminé${n>1?'s':''} (vous en avez ${k}) ou ${sub}.`};
+ const ruleTxt=()=>acc&&window.rimAccess?window.rimAccess.ruleText(acc):'Les moutons exclusifs sont réservés aux clients.';
  function msg(t,err){const m=el('sheepMsg');m.innerHTML=t?`<div class="status ${err?'err':''}" style="display:block">${esc(t)}</div>`:''}
  let HEALTH={};
  function healthLine(id){const o=HEALTH[id];if(!o)return '';const L={'Vaccination':'Vacciné','Déparasitage':'Déparasité','Consultation vétérinaire':'Contrôle vétérinaire'};const f=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR');const parts=Object.keys(L).filter(k=>o[k]).map(k=>L[k]+' le '+f(o[k]));return parts.length?'<p class="small" style="color:#176b42">✅ '+parts.join(' · ')+'</p>':''}
@@ -31,7 +28,7 @@
  }
  function box(){
   if(!user)return '<div class="notice">Connectez-vous dans « Mon espace » pour réserver un mouton.</div>';
-  if(active())return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs. <a href="html/client.html">Ouvrir l’espace client →</a></div>';
+  if(active()){const cb=acc&&window.rimAccess?window.rimAccess.banner(acc):'';return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs.'+(cb?'<br>🟡 '+esc(cb):'')+' <a href="html/client.html">Ouvrir l’espace client →</a></div>'}
   const st=member&&member.status;
   if(st==='pending')return '<div class="notice">⏳ Votre demande pour devenir client est en cours d’examen. Vous pouvez déjà réserver les moutons publics.</div>';
   return '<div class="notice">Vous pouvez réserver les moutons publics. '+esc(ruleTxt())+(acc&&acc.mode==='purchases'?'':' <button type="button" id="askClient" class="secondary" style="margin:6px 0 0">Demander l’abonnement client</button>')+'</div>';
