@@ -28,15 +28,14 @@
  }
  function box(){
   if(!user)return '<div class="notice">Connectez-vous dans « Mon espace » pour réserver un mouton.</div>';
-  if(active()){const cb=acc&&window.rimAccess?window.rimAccess.banner(acc):'';return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs.'+(cb?'<br>🟡 '+esc(cb):'')+' <a href="html/client.html">Ouvrir l’espace client →</a></div>'}
+  if(active()){const cb=acc&&window.rimAccess?(window.rimAccess.banner(acc)||window.rimAccess.renewal(acc)):'';return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs.'+(cb?'<br>🟡 '+esc(cb):'')+' <a href="html/client.html">Ouvrir l’espace client →</a></div>'}
   const st=member&&member.status;
   if(st==='pending')return '<div class="notice">⏳ Votre demande pour devenir client est en cours d’examen. Vous pouvez déjà réserver les moutons publics.</div>';
-  return '<div class="notice">Vous pouvez réserver les moutons publics. '+esc(ruleTxt())+(acc&&acc.mode==='purchases'?'':' <button type="button" id="askClient" class="secondary" style="margin:6px 0 0">Demander l’abonnement client</button>')+'</div>';
+  return '<div class="notice">Vous pouvez réserver les moutons publics. '+esc(ruleTxt())+(acc&&(acc.mode==='purchases'||acc.mode==='off')?'':' <a class="btn" href="html/client.html#abonnement" style="margin:6px 0 0">Choisir mon abonnement</a>')+'</div>';
  }
  const wa=a=>{const n=String(window.RIM_CONFIG.whatsapp||'').replace(/\D/g,'');if(!n)return '';const t=`Bonjour RIM AgroOvin, je suis intéressé par le mouton ${a.animal_code}${a.breed?' ('+a.breed+')':''}.`;return `<a class="sheep-wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(t)}">💬 Écrire sur WhatsApp</a>`};
  function render(){
   el('sheepMember').innerHTML=box();
-  const ask=el('askClient');if(ask)ask.onclick=async()=>{const {error}=await db.rpc('rim_request_membership');if(error)msg(error.message,true);else{msg('Demande envoyée. Elle sera examinée par RIM AgroOvin.');load()}};
   const q=(el('sheepSearch').value||'').toLowerCase();
   const rows=list.filter(a=>`${a.animal_code} ${a.breed||''} ${a.sex||''}`.toLowerCase().includes(q));
   el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card${a.reserved?' reserved':''}">${RIMPhoto.gallery(a,'Mouton '+a.animal_code,'<div class="sheep-ph">🐑</div>')}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''} ${a.reserved?'<span class="sheep-tag sheep-res">Réservé</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p>${healthLine(a.id)}<div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${(a.public_price==null||a.reserved)?'disabled':''}>${a.reserved?'Déjà réservé':'Réserver'}</button></div>${wa(a)}</article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';

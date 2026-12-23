@@ -295,6 +295,7 @@ $("deleteAccountBtn").addEventListener("click",async()=>{
   else if(m.indexOf("EQUIPE")>=0)alert(ar?"على أعضاء الفريق طلب الحذف من المسؤول.":m.replace(/^EQUIPE : /,""));
   else alert((ar?"تعذّر حذف الحساب : ":"Suppression impossible : ")+m);
   return}
+ try{const u=((await supabaseClient.auth.getSession()).data.session||{}).user;if(u){const l=await supabaseClient.storage.from("subscription-proofs").list(u.id,{limit:200});const f=(l.data||[]).map(x=>u.id+"/"+x.name);if(f.length)await supabaseClient.storage.from("subscription-proofs").remove(f)}}catch(e){}
  try{await supabaseClient.auth.signOut()}catch(e){}
  signedOut();alert(ar?"تم حذف حسابكم.":"Votre compte a été supprimé.");
 });
