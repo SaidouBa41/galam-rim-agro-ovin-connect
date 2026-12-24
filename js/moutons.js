@@ -31,7 +31,7 @@
   if(active()){const cb=acc&&window.rimAccess?(window.rimAccess.banner(acc)||window.rimAccess.renewal(acc)):'';return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs.'+(cb?'<br>🟡 '+esc(cb):'')+' <a href="html/client.html">Ouvrir l’espace client →</a></div>'}
   const st=member&&member.status;
   if(st==='pending')return '<div class="notice">⏳ Votre demande pour devenir client est en cours d’examen. Vous pouvez déjà réserver les moutons publics.</div>';
-  return '<div class="notice">Vous pouvez réserver les moutons publics. '+esc(ruleTxt())+(acc&&(acc.mode==='purchases'||acc.mode==='off')?'':' <a class="btn" href="html/client.html#abonnement" style="margin:6px 0 0">Choisir mon abonnement</a>')+'</div>';
+  return '<div class="notice"><span>Vous pouvez réserver les moutons publics.</span> <span>'+esc(ruleTxt())+'</span>'+(acc&&(acc.mode==='purchases'||acc.mode==='off')?'':' <a class="btn" href="html/client.html#abonnement" style="margin:6px 0 0">Choisir mon abonnement</a>')+'</div>';
  }
  const wa=a=>{const n=String(window.RIM_CONFIG.whatsapp||'').replace(/\D/g,'');if(!n)return '';const t=`Bonjour RIM AgroOvin, je suis intéressé par le mouton ${a.animal_code}${a.breed?' ('+a.breed+')':''}.`;return `<a class="sheep-wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(t)}">💬 Écrire sur WhatsApp</a>`};
  function render(){

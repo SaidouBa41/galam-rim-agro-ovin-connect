@@ -22,8 +22,8 @@ window.rimSub=(function(){
   const wa=(window.RIM_CONFIG&&window.RIM_CONFIG.whatsapp)||'';
   const help=wa?` <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>`:'';
   let st='';
-  if(a.has_subscription&&a.subscription_expires){const d=Math.ceil((new Date(a.subscription_expires)-Date.now())/864e5);st=`<div class="notice">✅ Abonnement actif jusqu’au <b>${dt(a.subscription_expires)}</b>${d<=7?` (plus que ${d} jour${d>1?'s':''} : vous pouvez déjà renouveler ci-dessous, la durée s’ajoute à la fin)`:''}.</div>`}
-  else if(a.conditional_active)st=`<div class="notice">🟡 Client sous réserve jusqu’au <b>${dt(a.conditional_until)}</b> : réglez votre abonnement ci-dessous pour garder l’accès.</div>`;
+  if(a.has_subscription&&a.subscription_expires){const d=Math.ceil((new Date(a.subscription_expires)-Date.now())/864e5);st=`<div class="notice">✅ Abonnement actif jusqu’au ${dt(a.subscription_expires)}${d<=7?` (plus que ${d} jour${d>1?'s':''} : vous pouvez déjà renouveler ci-dessous, la durée s’ajoute à la fin)`:''}.</div>`}
+  else if(a.conditional_active)st=`<div class="notice">🟡 Client sous réserve jusqu’au ${dt(a.conditional_until)} : réglez votre abonnement ci-dessous pour garder l’accès.</div>`;
   else st='<div class="notice">Vous n’avez pas d’abonnement actif.</div>';
   if(a.pending_payment)st+='<div class="notice">⏳ Votre paiement a été reçu. RIM AgroOvin le vérifie et valide votre abonnement.</div>';
   else if(a.last_payment_status==='rejected')st+=`<div class="notice" style="background:#fdeceb;border-color:#e3b9b5">Votre dernier paiement a été refusé${a.last_payment_note?' : '+esc(a.last_payment_note):''}. Vous pouvez en envoyer un nouveau.</div>`;

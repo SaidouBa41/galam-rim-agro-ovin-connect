@@ -96,3 +96,6 @@ header{border-bottom:3px solid #c9a24d}header small{color:#f0e2bb}
 .subplan{flex:1 1 200px;border:2px solid #e6d6ab;border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;line-height:1.5}
 .subplan:has(input:checked){border-color:#14502f;background:#f3f8f4;box-shadow:inset 0 -3px 0 #c9a24d}
 .subplan input{margin-right:6px}
+#gateSub .pane{color:#1d2a23;text-align:start}
+#gateSub .pane h3{color:#14502f}
+#gateSub .pane .muted{color:#68776e}

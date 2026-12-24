@@ -76,15 +76,54 @@
  'Retour au portail':'العودة إلى البوابة',
  'Élevage ovin en Mauritanie':'تربية الأغنام في موريتانيا','Moutons sélectionnés, éleveurs et services de confiance, au même endroit.':'أغنام مختارة، ومربّون وخدمات موثوقة في مكان واحد.',
  'Notre élevage':'مزرعتنا','Quelques photos de nos animaux.':'بعض الصور لحيواناتنا.',
+ 'Mon abonnement':'اشتراكي','Mensuel':'شهري','Annuel':'سنوي','Abonnement indisponible pour le moment.':'الاشتراك غير متاح حاليًا.','Vous n\'avez pas d\'abonnement actif.':'ليس لديكم اشتراك نشط.',
+ 'Votre paiement a été reçu. RIM AgroOvin le vérifie et valide votre abonnement.':'تم استلام دفعتكم. تتحقق منها RIM AgroOvin وتصادق على اشتراككم.',
+ 'Le prix de l\'abonnement n\'est pas encore défini.':'سعر الاشتراك لم يُحدَّد بعد.','Nous écrire sur WhatsApp':'راسلونا على واتساب','Aucun moyen de paiement n\'est encore disponible dans l\'application.':'لا توجد وسيلة دفع متاحة في التطبيق بعد.',
+ '1. Choisissez votre formule':'1. اختاروا صيغة الاشتراك','2. Payez avec l\'un de ces moyens':'2. ادفعوا بإحدى هذه الوسائل','3. Envoyez votre capture de paiement':'3. أرسلوا لقطة شاشة الدفع',
+ 'Paiement mobile':'دفع عبر الهاتف','Banque':'بنك','Virement':'تحويل','Carte':'بطاقة','Paiement en ligne':'دفع إلكتروني','Autre':'آخر',
+ 'Moyen utilisé':'الوسيلة المستخدمة','Référence ou numéro de transaction (facultatif)':'المرجع أو رقم العملية (اختياري)','Capture d\'écran ou photo du reçu':'لقطة شاشة أو صورة الإيصال',
+ 'J\'ai payé : envoyer ma capture':'لقد دفعت : إرسال اللقطة','Envoi en cours…':'جارٍ الإرسال…','Mes paiements':'مدفوعاتي','Date':'التاريخ','Formule':'الصيغة','Montant':'المبلغ','Moyen':'الوسيلة','Validé':'تمت المصادقة','Refusé':'مرفوض',
+ 'Ajoutez la capture de votre paiement.':'أضيفوا لقطة الدفع.','La capture doit être une image (JPG, PNG ou WebP).':'يجب أن تكون اللقطة صورة (JPG أو PNG أو WebP).','Image trop lourde (5 Mo maximum).':'الصورة ثقيلة جدًا (5 ميغابايت كحد أقصى).',
+ 'Paiement envoyé. RIM AgroOvin le vérifie et valide votre abonnement.':'تم إرسال الدفعة. تتحقق منها RIM AgroOvin وتصادق على اشتراككم.','Envoi impossible.':'تعذّر الإرسال.',
+ 'Moyen de paiement indisponible.':'وسيلة الدفع غير متاحة.','Capture de paiement manquante ou invalide.':'لقطة الدفع مفقودة أو غير صالحة.','Vous avez déjà un paiement en attente de vérification.':'لديكم دفعة قيد التحقق بالفعل.',
+ 'Trop d\'envois aujourd\'hui. Réessayez demain.':'عدد كبير من الإرسالات اليوم. أعيدوا المحاولة غدًا.','Le prix de l\'abonnement n\'est pas encore défini. Contactez RIM AgroOvin.':'سعر الاشتراك لم يُحدَّد بعد. تواصلوا مع RIM AgroOvin.',
+ 'Votre compte client ne peut pas être abonné pour le moment. Contactez RIM AgroOvin.':'لا يمكن تفعيل اشتراك حسابكم حاليًا. تواصلوا مع RIM AgroOvin.','Formule invalide.':'صيغة غير صالحة.',
+ 'Votre compte est créé.':'تم إنشاء حسابكم.','Choisir mon abonnement':'اختيار اشتراكي','Vous pouvez réserver les moutons publics.':'يمكنكم حجز الأغنام العامة.','Les moutons exclusifs sont réservés aux clients.':'الأغنام الحصرية مخصّصة للزبائن.',
+ 'Vous êtes client : vous voyez aussi les moutons exclusifs.':'أنتم زبون : ترون أيضًا الأغنام الحصرية.',
  'Approuvées':'مقبولة','Rejetées':'مرفوضة','Vendues':'مباعة','Gratuit':'مجاني','Prix':'السعر','← Accueil':'الرئيسية →','Voir':'عرض','Voir les détails':'عرض التفاصيل','Ajouter aux favoris':'أضف إلى المفضلة','Retirer des favoris':'إزالة من المفضلة'
  };
  const norm=s=>String(s).replace(/\s+/g,' ').replace(/[’‘]/g,"'").trim();
  const DICT=new Map(Object.entries(AR).map(([k,v])=>[norm(k),v]));
+
+ /* Phrases avec chiffres ou dates (conditions d'accès, abonnement) : motif -> traduction */
+ const L=x=>'\u2066'+x+'\u2069';                      // garde un nombre ou une date lisible de gauche à droite
+ const MRU=x=>x.replace(/(\d[\d ]*) MRU/g,(m,a)=>L(a)+' أوقية');
+ const AMT=x=>MRU(x).replace(/un abonnement client/g,'اشتراك زبون').replace(/abonnement à /g,'الاشتراك بمبلغ ').replace(/le montant de l'abonnement/g,'مبلغ الاشتراك').replace(/ par mois/g,' شهريًا').replace(/ par an/g,' سنويًا').replace(/, ou /g,'، أو ').replace(/\(ou /g,'(أو ');
+ const ACH=n=>n==1?'عملية شراء واحدة':n+' عمليات شراء';
+ const PAT=[
+  [/^Pour accéder aux moutons réservés aux clients, il faut avoir terminé (\d+) achats?\. Vous en avez (\d+)(?: : il vous en manque (\d+))?\.$/,(m,n,k,x)=>'للوصول إلى الأغنام المخصّصة للزبائن، يجب إتمام '+ACH(+n)+'. لديكم '+k+(x?' : ينقصكم '+x:'')+'.'],
+  [/^Pour accéder aux moutons réservés aux clients, il faut (un abonnement client.*)\.$/,(m,a)=>'للوصول إلى الأغنام المخصّصة للزبائن، يلزم '+AMT(a)+'.'],
+  [/^Pour accéder aux moutons réservés aux clients, il faut soit (\d+) achats? terminés? \(vous en avez (\d+)\), soit (un abonnement client.*)\.$/,(m,n,k,a)=>'للوصول إلى الأغنام المخصّصة للزبائن، يلزم إما إتمام '+ACH(+n)+' (لديكم '+k+')، أو '+AMT(a)+'.'],
+  [/^Deux façons de devenir client : 1\) vous abonner maintenant, avec (un abonnement client.*?) ; 2\) terminer (\d+) achats? \(vous en avez (\d+)\) : vous devenez alors automatiquement client sous réserve pendant (\d+) jours?(?: \((abonnement à .+?)\))?, le temps de régler l'abonnement\.$/,(m,a,n,k,d,b)=>'هناك طريقتان لتصبحوا زبونًا : 1) الاشتراك الآن، مع '+AMT(a)+' ؛ 2) إتمام '+ACH(+n)+' (لديكم '+k+') : تصبحون عندها زبونًا بشروط تلقائيًا لمدة '+d+' أيام'+(b?' ('+AMT(b)+')':'')+'، ريثما تسدّدون الاشتراك.'],
+  [/^Votre période « client sous réserve » est terminée\. Pour retrouver l'accès aux moutons réservés aux clients, choisissez votre formule dans « Mon abonnement » \((.+)\), payez et envoyez votre capture : RIM AgroOvin la valide\.$/,(m,a)=>'انتهت فترة «زبون بشروط». لاستعادة الوصول إلى الأغنام المخصّصة للزبائن، اختاروا صيغتكم في «اشتراكي» ('+AMT(a)+') ثم ادفعوا وأرسلوا لقطة الدفع : تتحقق منها RIM AgroOvin وتصادق عليها.'],
+  [/^Vous êtes client sous réserve jusqu'au (\S+)\. Pour garder l'accès après cette date, choisissez votre formule dans « Mon abonnement » \((.+)\), payez et envoyez votre capture : RIM AgroOvin la valide\.$/,(m,d,a)=>'أنتم زبون بشروط حتى '+L(d)+'. للحفاظ على الوصول بعد هذا التاريخ، اختاروا صيغتكم في «اشتراكي» ('+AMT(a)+') ثم ادفعوا وأرسلوا لقطة الدفع : تتحقق منها RIM AgroOvin وتصادق عليها.'],
+  [/^Votre abonnement se termine le (\S+) \(dans (\d+) jours?\)\. Renouvelez-le dans « Mon abonnement » : la durée s'ajoute à la fin de l'abonnement en cours\.$/,(m,d,n)=>'ينتهي اشتراككم في '+L(d)+' (بعد '+n+' أيام). جدّدوه من «اشتراكي» : تُضاف المدة إلى نهاية الاشتراك الحالي.'],
+  [/^Abonnement actif jusqu'au (\S+)(?: \(plus que (\d+) jours? : vous pouvez déjà renouveler ci-dessous, la durée s'ajoute à la fin\))?\.$/,(m,d,n)=>'اشتراك نشط حتى '+L(d)+(n?' (بقي '+n+' أيام : يمكنكم التجديد الآن أدناه، وتُضاف المدة إلى النهاية)':'')+'.'],
+  [/^Client sous réserve jusqu'au (\S+) : réglez votre abonnement ci-dessous pour garder l'accès\.$/,(m,d)=>'زبون بشروط حتى '+L(d)+' : سدّدوا اشتراككم أدناه للحفاظ على الوصول.'],
+  [/^Votre dernier paiement a été refusé(?: : (.+?))?\. Vous pouvez en envoyer un nouveau\.$/,(m,x)=>'تم رفض آخر دفعة لكم'+(x?' : '+x:'')+'. يمكنكم إرسال دفعة جديدة.'],
+  [/^(\d[\d ]*) MRU pour (\d+) mois$/,(m,a,n)=>L(a)+' أوقية لمدة '+(n==1?'شهر واحد':n+' '+(n==12?'شهرًا':'أشهر'))],
+  [/^Vous économisez (\d[\d ]*) MRU$/,(m,a)=>'توفّرون '+L(a)+' أوقية']
+ ];
+ function core(n){
+  if(DICT.has(n))return DICT.get(n);
+  for(const [re,f] of PAT){const m=n.match(re);if(m)return f(...m)}
+  return null;
+ }
  function tr(s){
   const n=norm(s);if(!n)return null;
-  if(DICT.has(n))return DICT.get(n);
+  const d=core(n);if(d!=null)return d;
   const m=n.match(/^([^\p{L}\p{N}]+)\s*(.+)$/u);           // emoji / symbole au début : « 🐑 Moutons »
-  if(m&&DICT.has(m[2]))return m[1]+' '+DICT.get(m[2]);
+  if(m){const e=core(m[2]);if(e!=null)return m[1]+' '+e}
   return null;
  };
  let lang='fr';try{lang=localStorage.getItem('rimLang')==='ar'?'ar':'fr'}catch(e){}
