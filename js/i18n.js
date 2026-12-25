@@ -5,7 +5,7 @@
    d'ajouter une ligne  'texte français':'النص العربي'  dans AR. */
 (function(){
  const AR={
- 'Accueil':'الرئيسية','Confidentialité':'الخصوصية','Conditions':'الشروط','Partager':'مشاركة','Lien copié : collez-le dans WhatsApp ou Facebook.':'تم نسخ الرابط : الصقوه في واتساب أو فيسبوك.','Conditions d\'abonnement':'شروط الاشتراك','Qui sommes-nous':'من نحن','Annuaire':'الدليل','Marketplace':'السوق','Marché':'السوق','Moutons':'الأغنام','Services':'الخدمات','Messagerie':'الرسائل',
+ 'Accueil':'الرئيسية','Confidentialité':'الخصوصية','Conditions':'الشروط','Je cherche un mouton':'أبحث عن خروف','Dites-nous ce que vous cherchez : nous vous prévenons dès qu’un mouton correspondant est publié (email, et notification sur le téléphone si vous l’avez activée).':'أخبرونا بما تبحثون عنه : سننبّهكم فور نشر خروف مطابق (بالبريد الإلكتروني، وبإشعار على الهاتف إن فعّلتموه).','Race (facultatif)':'السلالة (اختياري)','Sexe':'الجنس','Peu importe':'لا يهم','Mâle':'ذكر','Femelle':'أنثى','Prix maximum en MRU (facultatif)':'أقصى سعر بالأوقية (اختياري)','Créer l’alerte':'إنشاء التنبيه','Supprimer':'حذف','Indiquez au moins un critère (race, sexe ou prix maximum).':'حدّدوا معياراً واحداً على الأقل (السلالة أو الجنس أو أقصى سعر).','Alerte enregistrée.':'تم حفظ التنبيه.','Supprimer cette alerte ?':'حذف هذا التنبيه ؟','Vous avez déjà 5 alertes. Supprimez-en une pour en créer une nouvelle.':'لديكم 5 تنبيهات بالفعل. احذفوا واحداً لإنشاء تنبيه جديد.','Partager':'مشاركة','Lien copié : collez-le dans WhatsApp ou Facebook.':'تم نسخ الرابط : الصقوه في واتساب أو فيسبوك.','Conditions d\'abonnement':'شروط الاشتراك','Qui sommes-nous':'من نحن','Annuaire':'الدليل','Marketplace':'السوق','Marché':'السوق','Moutons':'الأغنام','Services':'الخدمات','Messagerie':'الرسائل',
  'Mon espace':'حسابي','Espace client':'فضاء الزبائن','Espace équipe':'فضاء الفريق','Annonces':'الإعلانات','Mes favoris':'مفضلتي','Mes réservations':'حجوزاتي',
  'Mes notifications & suivi':'إشعاراتي ومتابعتي','Menu':'القائمة','Fermer':'إغلاق','Plus':'المزيد','Navigation principale':'التنقل الرئيسي','Navigation rapide':'تنقل سريع',
  'Se connecter / S’inscrire':'تسجيل الدخول / إنشاء حساب','Se connecter':'تسجيل الدخول','Supprimer mon compte':'حذف حسابي','Se déconnecter':'تسجيل الخروج','Connexion':'تسجيل الدخول','Créer un compte':'إنشاء حساب',
@@ -112,6 +112,7 @@
   [/^Client sous réserve jusqu'au (\S+) : réglez votre abonnement ci-dessous pour garder l'accès\.$/,(m,d)=>'زبون بشروط حتى '+L(d)+' : سدّدوا اشتراككم أدناه للحفاظ على الوصول.'],
   [/^Votre dernier paiement a été refusé(?: : (.+?))?\. Vous pouvez en envoyer un nouveau\.$/,(m,x)=>'تم رفض آخر دفعة لكم'+(x?' : '+x:'')+'. يمكنكم إرسال دفعة جديدة.'],
   [/^(\d[\d ]*) MRU pour (\d+) mois$/,(m,a,n)=>L(a)+' أوقية لمدة '+(n==1?'شهر واحد':n+' '+(n==12?'شهرًا':'أشهر'))],
+  [/^Prix max : (\d[\d ]*) MRU$/,(m,a)=>'أقصى سعر : '+L(a)+' أوقية'],
   [/^Vous économisez (\d[\d ]*) MRU$/,(m,a)=>'توفّرون '+L(a)+' أوقية']
  ];
  function core(n){
