@@ -14,7 +14,7 @@
   document.getElementById('pwaX').onclick=()=>{b.remove();try{sessionStorage.setItem(KEY,'1')}catch(e){}};
   if(onclick)document.getElementById('pwaGo').onclick=onclick;
  }
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;bar('📲 Installez RIM AgroOvin sur votre téléphone',async()=>{ev.prompt();await ev.userChoice.catch(()=>{});ev=null;const b=document.getElementById('pwaBar');if(b)b.remove()})});
- if(/iphone|ipad|ipod/i.test(navigator.userAgent))setTimeout(()=>bar('📲 Pour installer : touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>'),2500);
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;bar('Installez RIM AgroOvin sur votre téléphone',async()=>{ev.prompt();await ev.userChoice.catch(()=>{});ev=null;const b=document.getElementById('pwaBar');if(b)b.remove()})});
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent))setTimeout(()=>bar('Pour installer : touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>'),2500);
  window.addEventListener('appinstalled',()=>{const b=document.getElementById('pwaBar');if(b)b.remove()});
 })();

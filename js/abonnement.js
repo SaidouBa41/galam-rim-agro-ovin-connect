@@ -22,10 +22,10 @@ window.rimSub=(function(){
   const wa=(window.RIM_CONFIG&&window.RIM_CONFIG.whatsapp)||'';
   const help=wa?` <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>`:'';
   let st='';
-  if(a.has_subscription&&a.subscription_expires){const d=Math.ceil((new Date(a.subscription_expires)-Date.now())/864e5);st=`<div class="notice">✅ Abonnement actif jusqu’au ${dt(a.subscription_expires)}${d<=7?` (plus que ${d} jour${d>1?'s':''} : vous pouvez déjà renouveler ci-dessous, la durée s’ajoute à la fin)`:''}.</div>`}
-  else if(a.conditional_active)st=`<div class="notice">🟡 Client sous réserve jusqu’au ${dt(a.conditional_until)} : réglez votre abonnement ci-dessous pour garder l’accès.</div>`;
+  if(a.has_subscription&&a.subscription_expires){const d=Math.ceil((new Date(a.subscription_expires)-Date.now())/864e5);st=`<div class="notice"><i data-ic="check"></i>Abonnement actif jusqu’au ${dt(a.subscription_expires)}${d<=7?` (plus que ${d} jour${d>1?'s':''} : vous pouvez déjà renouveler ci-dessous, la durée s’ajoute à la fin)`:''}.</div>`}
+  else if(a.conditional_active)st=`<div class="notice"><i data-ic="clock"></i>Client sous réserve jusqu’au ${dt(a.conditional_until)} : réglez votre abonnement ci-dessous pour garder l’accès.</div>`;
   else st='<div class="notice">Vous n’avez pas d’abonnement actif.</div>';
-  if(a.pending_payment)st+='<div class="notice">⏳ Votre paiement a été reçu. RIM AgroOvin le vérifie et valide votre abonnement.</div>';
+  if(a.pending_payment)st+='<div class="notice"><i data-ic="clock"></i>Votre paiement a été reçu. RIM AgroOvin le vérifie et valide votre abonnement.</div>';
   else if(a.last_payment_status==='rejected')st+=`<div class="notice" style="background:#fdeceb;border-color:#e3b9b5">Votre dernier paiement a été refusé${a.last_payment_note?' : '+esc(a.last_payment_note):''}. Vous pouvez en envoyer un nouveau.</div>`;
   let form='';
   if(a.price_monthly==null)form=`<p class="muted">Le prix de l’abonnement n’est pas encore défini.${help}</p>`;
@@ -44,7 +44,7 @@ window.rimSub=(function(){
    <form id="subForm" class="form"><label>Moyen utilisé</label><select id="subMethod" required>${methods.map(m=>`<option value="${m.id}">${esc(m.label)}</option>`).join('')}</select>
    <label>Référence ou numéro de transaction (facultatif)</label><input id="subRef" maxlength="120">
    <label>Capture d’écran ou photo du reçu</label><input id="subProof" type="file" accept="image/jpeg,image/png,image/webp" required>
-   <button id="subSend">J’ai payé : envoyer ma capture</button></form>`;
+   <button id="subSend">J’ai payé : envoyer ma capture</button><p class="small" style="margin:8px 0 0"><a href="conditions.html">Conditions d’abonnement</a></p></form>`;
   }
   const hist=pays.length?`<h3 style="margin:14px 0 6px">Mes paiements</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Formule</th><th>Montant</th><th>Moyen</th><th>Statut</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${dt(p.created_at)}</td><td>${esc(PLAN[p.plan]||p.plan)}</td><td>${mru(p.amount)}</td><td>${esc(p.method_label)}</td><td><span class="pill">${esc(ST[p.status]||p.status)}</span>${p.status==='rejected'&&p.note?`<br><span class="muted">${esc(p.note)}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'';
   box.innerHTML=`<div class="pane" style="margin:0">${st}${form}${hist}</div>`;

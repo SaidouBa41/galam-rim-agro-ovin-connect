@@ -14,13 +14,13 @@
    if(!db||!mount||this._on)return;this._on=true;
    if(!get('seen'))set('seen',new Date().toISOString());
    if(!get('popped'))set('popped',get('seen'));
-   mount.innerHTML='<span class="nf"><button class="nf-b" type="button" aria-label="Notifications">🔔<span class="nf-n" hidden>0</span></button><div class="nf-p" hidden></div></span>';
+   mount.innerHTML='<span class="nf"><button class="nf-b" type="button" aria-label="Notifications"><i data-ic="bell"></i><span class="nf-n" hidden>0</span></button><div class="nf-p" hidden></div></span>';
    const btn=mount.querySelector('.nf-b'),badge=mount.querySelector('.nf-n'),panel=mount.querySelector('.nf-p');let items=[];
    const canPush=()=>'Notification' in window;
    const enabled=()=>get('on',false)&&canPush()&&Notification.permission==='granted';
    function draw(){
     const unread=items.filter(x=>x.created_at>get('seen')).length;badge.textContent=unread>9?'9+':unread;badge.hidden=!unread;
-    panel.innerHTML=(items.length?items.map(x=>`<div class="nf-i"><b>${esc(x.title)}<span class="nf-t ${x.audience==='clients'?'c':''}">${x.audience==='clients'?'Clients':'Public'}</span></b><span>${esc(x.body||'')}</span><br><small>${new Date(x.created_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</small></div>`).join(''):'<p style="margin:8px">Aucune notification pour le moment.</p>')+(canPush()?`<button class="nf-a ${enabled()?'off':''}" type="button">${enabled()?'🔕 Désactiver les alertes sur cet appareil':'🔔 Activer les alertes sur cet appareil'}</button>`:'<p style="margin:8px;font-size:12px">Ce navigateur ne gère pas les alertes.</p>');
+    panel.innerHTML=(items.length?items.map(x=>`<div class="nf-i"><b>${esc(x.title)}<span class="nf-t ${x.audience==='clients'?'c':''}">${x.audience==='clients'?'Clients':'Public'}</span></b><span>${esc(x.body||'')}</span><br><small>${new Date(x.created_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</small></div>`).join(''):'<p style="margin:8px">Aucune notification pour le moment.</p>')+(canPush()?`<button class="nf-a ${enabled()?'off':''}" type="button">${enabled()?'<i data-ic="bellOff"></i>Désactiver les alertes sur cet appareil':'<i data-ic="bell"></i>Activer les alertes sur cet appareil'}</button>`:'<p style="margin:8px;font-size:12px">Ce navigateur ne gère pas les alertes.</p>');
    }
    async function load(){
     try{await db.rpc('rim_release_due_announcements')}catch(e){}

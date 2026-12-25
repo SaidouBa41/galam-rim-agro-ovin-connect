@@ -9,7 +9,7 @@
  const ruleTxt=()=>acc&&window.rimAccess?window.rimAccess.ruleText(acc):'Les moutons exclusifs sont réservés aux clients.';
  function msg(t,err){const m=el('sheepMsg');m.innerHTML=t?`<div class="status ${err?'err':''}" style="display:block">${esc(t)}</div>`:''}
  let HEALTH={};
- function healthLine(id){const o=HEALTH[id];if(!o)return '';const L={'Vaccination':'Vacciné','Déparasitage':'Déparasité','Consultation vétérinaire':'Contrôle vétérinaire'};const f=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR');const parts=Object.keys(L).filter(k=>o[k]).map(k=>L[k]+' le '+f(o[k]));return parts.length?'<p class="small" style="color:#176b42">✅ '+parts.join(' · ')+'</p>':''}
+ function healthLine(id){const o=HEALTH[id];if(!o)return '';const L={'Vaccination':'Vacciné','Déparasitage':'Déparasité','Consultation vétérinaire':'Contrôle vétérinaire'};const f=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR');const parts=Object.keys(L).filter(k=>o[k]).map(k=>L[k]+' le '+f(o[k]));return parts.length?'<p class="small" style="color:#176b42"><i data-ic="check"></i>'+parts.join(' · ')+'</p>':''}
  async function load(){
   const {data:s}=await db.auth.getSession();user=s.session?.user||null;
   const PH=await RIMPhoto.cols(db);const pub=await db.from('rim_catalogue_public').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,created_at,reserved'+PH).order('created_at',{ascending:false});
@@ -28,17 +28,17 @@
  }
  function box(){
   if(!user)return '<div class="notice">Connectez-vous dans « Mon espace » pour réserver un mouton.</div>';
-  if(active()){const cb=acc&&window.rimAccess?(window.rimAccess.banner(acc)||window.rimAccess.renewal(acc)):'';return '<div class="notice">✅ Vous êtes client : vous voyez aussi les moutons exclusifs.'+(cb?'<br>🟡 '+esc(cb):'')+' <a href="html/client.html">Ouvrir l’espace client →</a></div>'}
+  if(active()){const cb=acc&&window.rimAccess?(window.rimAccess.banner(acc)||window.rimAccess.renewal(acc)):'';return '<div class="notice"><i data-ic="check"></i>Vous êtes client : vous voyez aussi les moutons exclusifs.'+(cb?'<br><i data-ic="clock"></i>'+esc(cb):'')+' <a href="html/client.html">Ouvrir l’espace client →</a></div>'}
   const st=member&&member.status;
-  if(st==='pending')return '<div class="notice">⏳ Votre demande pour devenir client est en cours d’examen. Vous pouvez déjà réserver les moutons publics.</div>';
+  if(st==='pending')return '<div class="notice"><i data-ic="clock"></i>Votre demande pour devenir client est en cours d’examen. Vous pouvez déjà réserver les moutons publics.</div>';
   return '<div class="notice"><span>Vous pouvez réserver les moutons publics.</span> <span>'+esc(ruleTxt())+'</span>'+(acc&&(acc.mode==='purchases'||acc.mode==='off')?'':' <a class="btn" href="html/client.html#abonnement" style="margin:6px 0 0">Choisir mon abonnement</a>')+'</div>';
  }
- const wa=a=>{const n=String(window.RIM_CONFIG.whatsapp||'').replace(/\D/g,'');if(!n)return '';const t=`Bonjour RIM AgroOvin, je suis intéressé par le mouton ${a.animal_code}${a.breed?' ('+a.breed+')':''}.`;return `<a class="sheep-wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(t)}">💬 Écrire sur WhatsApp</a>`};
+ const wa=a=>{const n=String(window.RIM_CONFIG.whatsapp||'').replace(/\D/g,'');if(!n)return '';const t=`Bonjour RIM AgroOvin, je suis intéressé par le mouton ${a.animal_code}${a.breed?' ('+a.breed+')':''}.`;return `<a class="sheep-wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(t)}"><i data-ic="chat"></i>Écrire sur WhatsApp</a>`};
  function render(){
   el('sheepMember').innerHTML=box();
   const q=(el('sheepSearch').value||'').toLowerCase();
   const rows=list.filter(a=>`${a.animal_code} ${a.breed||''} ${a.sex||''}`.toLowerCase().includes(q));
-  el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card${a.reserved?' reserved':''}">${RIMPhoto.gallery(a,'Mouton '+a.animal_code,'<div class="sheep-ph">🐑</div>')}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''} ${a.reserved?'<span class="sheep-tag sheep-res">Réservé</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p>${healthLine(a.id)}<div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${(a.public_price==null||a.reserved)?'disabled':''}>${a.reserved?'Déjà réservé':'Réserver'}</button></div>${wa(a)}</article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';
+  el('sheepGrid').innerHTML=rows.length?rows.map(a=>`<article class="sheep-card${a.reserved?' reserved':''}">${RIMPhoto.gallery(a,'Mouton '+a.animal_code,'<div class="sheep-ph"></div>')}<h3>${esc(a.breed||'Mouton')} · ${esc(a.animal_code)} ${a.exclusive?'<span class="sheep-tag">Exclusif clients</span>':''} ${a.reserved?'<span class="sheep-tag sheep-res">Réservé</span>':''}</h3><p class="small">${esc(a.sex||'')}${a.current_weight?' · '+esc(a.current_weight)+' kg':''}</p><p class="small">${esc(a.public_description||'')}</p>${healthLine(a.id)}<div class="sheep-row"><b>${a.public_price==null?'Prix sur demande':money(a.public_price)}</b><button type="button" data-id="${a.id}" ${(a.public_price==null||a.reserved)?'disabled':''}>${a.reserved?'Déjà réservé':'Réserver'}</button></div>${wa(a)}</article>`).join(''):'<p class="small">Aucun mouton disponible pour le moment.</p>';
   el('sheepOrders').innerHTML=!user?'':'<h3>Mes réservations</h3>'+(orders.length?orders.map(o=>`<div class="sheep-o"><span><b>${esc(o.animal_code_snapshot)}</b> · ${money(o.price_snapshot)} · ${new Date(o.created_at).toLocaleDateString('fr-FR')}</span><span><span class="sheep-tag">${lab[o.status]||esc(o.status)}</span> ${o.status==='pending'?`<button type="button" class="secondary" data-cancel="${o.id}" style="margin:0 0 0 6px;padding:6px 10px">Annuler</button>`:''}</span></div>`).join(''):'<p class="small">Aucune réservation pour le moment.</p>');
  }
  async function reserve(id){
