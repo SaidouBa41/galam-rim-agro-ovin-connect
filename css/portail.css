@@ -400,3 +400,5 @@ footer{border-top:2px solid #e6d6ab;color:#6a6a58}
  .main-nav .space-link:hover,.main-nav button:hover{background:#17482e!important}
  footer{border-top:0}
 }
+
+.sheep-share{display:block;width:100%;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid #cfe0d5;background:#fff;color:#176b42;font-weight:600;font-size:.92rem;cursor:pointer}
