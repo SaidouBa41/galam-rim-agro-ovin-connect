@@ -1,0 +1,19 @@
+VIDÉO DE PRÉSENTATION — mode d'emploi
+
+1) Préparez la vidéo (courte : 45 à 90 secondes). Pour les téléphones et la connexion en Mauritanie, il faut un fichier LÉGER (idéalement moins de 10 Mo).
+   Avec ffmpeg (gratuit) :
+     ffmpeg -i ma_video.mp4 -vf "scale=-2:720" -c:v libx264 -crf 28 -preset slow -c:a aac -b:a 96k -movflags +faststart presentation.mp4
+   (sans ffmpeg : HandBrake, réglage « Fast 720p30 » avec « Web Optimized » coché)
+   Image de départ (facultatif) :
+     ffmpeg -ss 1 -i presentation.mp4 -frames:v 1 -q:v 3 presentation.jpg
+
+2) Déposez dans CE dossier (video/) :
+   presentation.mp4        la vidéo en français (obligatoire)
+   presentation-ar.mp4     la vidéo en arabe (facultatif : sinon la française est utilisée)
+   presentation.jpg        l'image affichée avant la lecture (facultatif)
+
+3) Publiez le site comme d'habitude. Aucune autre modification : s'il n'y a pas de fichier, rien ne s'affiche.
+
+Comportement : à l'arrivée sur l'accueil, une fenêtre propose la vidéo (une fois par visite). Le visiteur peut « Passer » ou cocher « Ne plus me montrer cette vidéo ». Un bouton « Voir la présentation en vidéo » reste sur l'accueil. La vidéo ne se télécharge que lorsque le visiteur appuie sur lecture.
+Conseils : sous-titres incrustés dans l'image (beaucoup regardent sans le son), format horizontal ou vertical possible, parler lentement, finir par « Réservez sur le site ».
+Limite GitHub : un fichier doit rester sous 100 Mo ; visez bien moins.

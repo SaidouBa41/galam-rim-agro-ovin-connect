@@ -394,7 +394,7 @@ $("listingForm").addEventListener("submit",async e=>{
   const photos=await uploadPhotos(user,Array.from($("listingPhotos").files));
   const listing={seller_id:user.id,category:$("listingCategory").value,title:$("listingTitle").value.trim(),description:$("listingDescription").value.trim(),price:Number($("listingPrice").value),phone_contact:$("listingPhone").value.trim()||user.user_metadata?.phone||null,city:$("listingCity").value.trim(),photos,status:"available",moderation_status:"pending"};
   const {error}=await supabaseClient.from("listings").insert(listing);if(error)throw error;
-  f.reset();status("listingStatus","Annonce enregistrée. Elle est en attente de validation avant sa publication publique.",true);loadMyListings();
+  f.reset();status("listingStatus","Annonce enregistrée. Elle est en attente de validation avant sa publication publique.",true);loadMyListings();document.dispatchEvent(new Event('rim:listing-saved'));
  }catch(err){status("listingStatus","Publication impossible : "+(err.message||"Erreur inconnue")+". Vérifie les politiques RLS, les colonnes et le bucket de stockage.")}
  finally{busy(f,false)}
 });

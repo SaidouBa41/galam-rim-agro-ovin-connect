@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><!--rim-build--><script>(function(){var B="20261225-102211";try{var u=new URL(location.href);fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<head><!--rim-build--><script>(function(){var B="20261225-230345";try{var u=new URL(location.href);fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f3d24"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RIM AgroOvin"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RIM AgroOvin Connect</title>
 <meta name="description" content="RIM AgroOvin Connect : marché de moutons, annuaire des professionnels de l’élevage et services pour les éleveurs du Guidimakha.">
@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saidouba41.github.io/galam-rim-agro-ovin-connect/">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
-<link rel="stylesheet" href="css/portail.css?v=20261225-102211">
+<link rel="stylesheet" href="css/portail.css?v=20261225-230345">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -47,6 +47,7 @@
   <section id="homeSearch" class="home-search">
     <div class="home-banner"><div class="hb-txt"><h1>Élevage ovin en Mauritanie</h1><p>Moutons sélectionnés, éleveurs et services de confiance, au même endroit.</p></div></div>
     <p class="home-hello">Bienvenue chez RIM AgroOvin</p>
+    <p style="margin:-6px 0 12px"><button type="button" id="introReplay" class="alt" hidden style="padding:8px 14px"><i data-ic="play"></i>Voir la présentation en vidéo</button></p>
     <form id="homeSearchForm" class="home-searchbox" role="search">
       <input id="homeSearchInput" type="search" placeholder="Que cherchez-vous ? Un mouton, un service, un éleveur…" aria-label="Rechercher un mouton">
       <div class="hs-row"><span class="hs-chips"><button type="button" data-go="sheep"><i data-ic="sheep"></i>Moutons</button><button type="button" data-go="market"><i data-ic="cart"></i>Annonces</button><button type="button" data-go="directory"><i data-ic="users"></i>Annuaire</button><button type="button" data-go="services"><i data-ic="tools"></i>Services</button></span><button type="submit" class="hs-go" aria-label="Rechercher">Rechercher →</button></div>
@@ -195,6 +196,7 @@
   <div class="card notification-card" style="margin-top:16px;margin-bottom:0"><div class="market-head"><div><h3 style="color:var(--green);margin:0"><i data-ic="bell"></i>Mes notifications & suivi</h3><p class="small">Retrouve ici l’état de tes annonces et les informations importantes liées à tes publications.</p></div><button type="button" class="secondary" id="refreshNotificationsBtn">Actualiser</button></div><div id="notificationSummary" class="notice">Chargement du suivi…</div><div id="notificationList"><p class="small">Les informations apparaîtront après le chargement de tes annonces.</p></div><p class="small">Ces alertes sont générées à partir des statuts actuellement enregistrés dans Supabase. Il ne s’agit pas encore de notifications push ou d’alertes instantanées.</p></div>
   <div class="card" style="margin-top:16px;margin-bottom:0"><h3 style="color:var(--green);margin-top:0">Mon profil vendeur</h3><p class="small">Maintiens tes coordonnées et ton type d’activité à jour pour faciliter les échanges. Le type de compte décrit ton activité ; il ne donne aucun droit d’administration.</p><form id="profileForm"><label>Nom complet</label><input id="profileName" required maxlength="100"><label>Téléphone</label><input id="profilePhone" type="tel" maxlength="30"><label>Ville / Localité</label><input id="profileCity" maxlength="100"><label>Type de compte</label><select id="profileRole"><option value="Acheteur">Acheteur</option><option value="Éleveur">Éleveur</option><option value="Fournisseur">Fournisseur</option><option value="Agriculteur">Agriculteur</option><option value="Vétérinaire">Vétérinaire</option><option value="Prestataire de services">Prestataire de services</option></select><button type="submit">Enregistrer mon profil</button></form><div id="profileStatus" class="status"></div></div></section>
 
+  <div id="proBox"></div>
   <section class="card hidden" id="publishCard"><h2>Publier une annonce</h2>
     <form id="listingForm">
       <label>Catégorie</label><select id="listingCategory" required>
@@ -236,17 +238,19 @@
 <div id="listingDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Détails de l'annonce" onclick="if(event.target===this)closeListingDetails()">
  <div class="detail-modal"><button class="modal-close" onclick="closeListingDetails()" aria-label="Fermer">✕ Fermer</button><div id="listingDetailContent"></div></div>
 </div>
-<script src="js/icones.js?v=20261225-102211"></script>
-<script src="js/config.js?v=20261225-102211"></script>
-<script src="js/visites.js?v=20261225-102211"></script>
-<script src="js/pwa.js?v=20261225-102211"></script>
-<script src="js/acces.js?v=20261225-102211"></script>
-<script src="js/photos.js?v=20261225-102211"></script>
-<script src="js/confirmation.js?v=20261225-102211"></script>
-<script src="js/portail.js?v=20261225-102211"></script>
-<script src="js/lightbox.js?v=20261225-102211"></script>
-<script src="js/notifications.js?v=20261225-102211"></script>
-<script src="js/alertes-moutons.js?v=20261225-102211"></script>
-<script src="js/moutons.js?v=20261225-102211"></script>
-<script src="js/i18n.js?v=20261225-102211"></script>
+<script src="js/icones.js?v=20261225-230345"></script>
+<script src="js/config.js?v=20261225-230345"></script>
+<script src="js/visites.js?v=20261225-230345"></script>
+<script src="js/pwa.js?v=20261225-230345"></script>
+<script src="js/acces.js?v=20261225-230345"></script>
+<script src="js/photos.js?v=20261225-230345"></script>
+<script src="js/confirmation.js?v=20261225-230345"></script>
+<script src="js/portail.js?v=20261225-230345"></script>
+<script src="js/lightbox.js?v=20261225-230345"></script>
+<script src="js/notifications.js?v=20261225-230345"></script>
+<script src="js/alertes-moutons.js?v=20261225-230345"></script>
+<script src="js/pro.js?v=20261225-230345"></script>
+<script src="js/intro-video.js?v=20261225-230345"></script>
+<script src="js/moutons.js?v=20261225-230345"></script>
+<script src="js/i18n.js?v=20261225-230345"></script>
 </body></html>
