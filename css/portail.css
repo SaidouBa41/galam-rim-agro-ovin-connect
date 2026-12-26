@@ -402,3 +402,8 @@ footer{border-top:2px solid #e6d6ab;color:#6a6a58}
 }
 
 .sheep-share{display:block;width:100%;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid #cfe0d5;background:#fff;color:#176b42;font-weight:600;font-size:.92rem;cursor:pointer}
+
+.market-card{position:relative}.boost-tag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:#c9a227;color:#1f2d1a;font-weight:800;font-size:.8rem;padding:5px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.subplan{display:block;flex:1 1 200px;border:2px solid #e6d6ab;border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;line-height:1.5}
+.subplan:has(input:checked){border-color:#14502f;background:#f3f8f4;box-shadow:inset 0 -3px 0 #c9a24d}
+.subplan input[type=radio]{width:auto;display:inline-block;margin:0 6px 0 0;vertical-align:middle}
