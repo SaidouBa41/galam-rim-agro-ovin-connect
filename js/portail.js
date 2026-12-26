@@ -184,7 +184,7 @@ function renderDirectory(){
   const phone=String(p.phone||'').replace(/[^0-9]/g,'');
   const wa=String(p.whatsapp||p.phone||'').replace(/[^0-9]/g,'');
   const actions=(phone||wa)?'<div class="market-actions">'+(wa?'<a target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'">WhatsApp</a>':'')+(phone?'<a class="call" href="tel:'+esc(phone)+'">Appeler</a>':'')+'</div>':'<p class="small">Coordonnées non renseignées.</p>';
-  return '<article class="directory-card"><span class="directory-tag">'+esc(p.professional_type)+'</span><h3 style="margin-top:10px">'+esc(p.full_name)+'</h3><div class="market-meta"><i data-ic="pin"></i>'+esc(p.city||'Localité non précisée')+(p.address?' · '+esc(p.address):'')+'</div><p class="directory-description">'+esc(p.description||'Aucune description fournie.')+'</p>'+actions+'</article>';
+  return '<article class="directory-card"><span class="directory-tag">'+esc(p.professional_type)+'</span>'+(window.rimVerify?rimVerify.badge(p):'')+'<h3 style="margin-top:10px">'+esc(p.full_name)+'</h3><div class="market-meta"><i data-ic="pin"></i>'+esc(p.city||'Localité non précisée')+(p.address?' · '+esc(p.address):'')+'</div><p class="directory-description">'+esc(p.description||'Aucune description fournie.')+'</p>'+actions+'</article>';
  }).join('')+'</div>';
 }
 async function loadProfessionalDirectory(){
@@ -193,7 +193,7 @@ async function loadProfessionalDirectory(){
   .select('id,full_name,professional_type,description,phone,whatsapp,city,address,created_at')
   .eq('status','approved').order('created_at',{ascending:false});
  if(error){box.innerHTML='<p class="small">Impossible de charger l’annuaire : '+esc(error.message)+'</p>';return;}
- professionalDirectoryData=data||[];renderDirectory();
+ professionalDirectoryData=data||[];if(window.rimVerify)await rimVerify.mark(professionalDirectoryData);renderDirectory();
 }
 function updateProfessionalFormVisibility(user){
  const form=$('professionalForm'),hint=$('directoryLoginHint');
@@ -218,7 +218,7 @@ $('professionalForm').addEventListener('submit',async e=>{
   if(!record.full_name||!record.professional_type||!record.phone||!record.city)throw new Error('Veuillez remplir les champs obligatoires.');
   const {error}=await supabaseClient.from('professional_directory').insert(record);
   if(error)throw error;
-  form.reset();updateProfessionalFormVisibility(user);
+  form.reset();updateProfessionalFormVisibility(user);document.dispatchEvent(new Event('rim:directory-saved'));
   status('professionalFormStatus','Votre demande a été envoyée. Elle sera visible dans l’annuaire après approbation.',true);
  }catch(err){status('professionalFormStatus','Soumission impossible : '+(err.message||'Erreur inconnue'))}
  finally{busy(form,false)}
@@ -321,8 +321,10 @@ async function moderateProfessional(id,nextStatus){
  const {data:{user}}=await supabaseClient.auth.getUser();
  const role=user?await checkAdminRole(user):null;
  if(!['super_admin','admin','moderator'].includes(role)){status('directoryAdminStatus','Accès refusé : rôle administrateur requis.');return;}
- const {error}=await supabaseClient.from('professional_directory').update({status:nextStatus}).eq('id',id);
+ const {data:upd,error}=await supabaseClient.from('professional_directory').update({status:nextStatus}).eq('id',id).select('id,status');
  if(error){status('directoryAdminStatus','Modification impossible : '+error.message);return;}
+ if(!upd||!upd.length){status('directoryAdminStatus','Modification refusée par la base : aucune ligne modifiée (droits administrateur manquants dans la base de test ?).');return;}
+ if(upd[0].status!==nextStatus){status('directoryAdminStatus','La base a refusé le changement de statut (rôle administrateur non reconnu côté base).');return;}
  status('directoryAdminStatus',nextStatus==='approved'?'Fiche professionnelle approuvée et publiée.':'Fiche professionnelle rejetée.',true);
  await loadAdminProfessionals();await loadProfessionalDirectory();
 }
