@@ -321,8 +321,10 @@ async function moderateProfessional(id,nextStatus){
  const {data:{user}}=await supabaseClient.auth.getUser();
  const role=user?await checkAdminRole(user):null;
  if(!['super_admin','admin','moderator'].includes(role)){status('directoryAdminStatus','Accès refusé : rôle administrateur requis.');return;}
- const {error}=await supabaseClient.from('professional_directory').update({status:nextStatus}).eq('id',id);
+ const {data:upd,error}=await supabaseClient.from('professional_directory').update({status:nextStatus}).eq('id',id).select('id,status');
  if(error){status('directoryAdminStatus','Modification impossible : '+error.message);return;}
+ if(!upd||!upd.length){status('directoryAdminStatus','Modification refusée par la base : aucune ligne modifiée (droits administrateur manquants dans la base de test ?).');return;}
+ if(upd[0].status!==nextStatus){status('directoryAdminStatus','La base a refusé le changement de statut (rôle administrateur non reconnu côté base).');return;}
  status('directoryAdminStatus',nextStatus==='approved'?'Fiche professionnelle approuvée et publiée.':'Fiche professionnelle rejetée.',true);
  await loadAdminProfessionals();await loadProfessionalDirectory();
 }

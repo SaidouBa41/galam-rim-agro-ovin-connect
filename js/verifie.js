@@ -28,7 +28,7 @@ window.rimVerify=(function(){
   const {data:s}=await c.auth.getSession();user=s.session&&s.session.user;
   if(!user){box.innerHTML='';return}
   const r=await c.rpc('rim_verify_info');const a=r.error?null:r.data;
-  const entries=a?(a.entries||[]).filter(e=>e.status==='approved'):[];
+  const entries=(a&&Array.isArray(a.entries))?a.entries.filter(e=>e.status==='approved'):[];
   if(!a||!a.enabled||!entries.length){box.innerHTML='';return}
   box.innerHTML=`<div class="card" style="margin:0 0 16px"><h3 style="color:var(--green);margin-top:0"><i data-ic="check"></i>Badge « Vérifié »</h3>
   <p class="small">Le badge rassure vos clients : votre fiche passe en haut de l’annuaire avec la mention « Vérifié par RIM AgroOvin ». L’équipe contrôle d’abord votre identité et vos documents (diplôme, autorisation). Prix : ${mru(a.price_year)} pour 12 mois.</p>
