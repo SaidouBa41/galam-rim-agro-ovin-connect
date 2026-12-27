@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="fr"><head><!--rim-build--><script>(function(){var B="20261227-131033";try{var u=new URL(location.href);fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Un mouton · RIM AgroOvin</title>
+<html lang="fr"><head><!--rim-build--><script>(function(){var B="20261227-221703";try{var u=new URL(location.href);fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var k="rimBuildReload";if(sessionStorage.getItem(k)===v.build)return;sessionStorage.setItem(k,v.build);u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><!--/rim-build--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un animal · RIM AgroOvin</title>
 <link rel="icon" href="../icons/icon-192.png">
 <style>
 :root{--green:#176b42;--bg:#f3f6f4;--text:#1d2a23;--muted:#68776e;--line:#e1e9e3}
@@ -22,17 +22,17 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
 <div class="lang"><button id="bFr" class="on" type="button">Français</button> <button id="bAr" type="button">العربية</button></div></header>
 <main>
 <article id="box"><p id="st">Chargement…</p></article>
-<a class="back" href="../index.html#sheep" id="back">← Voir tous les moutons</a>
+<a class="back" href="../index.html#sheep" id="back">← Voir tous les animaux</a>
 </main>
-<footer>RIM AgroOvin Connect · Élever aujourd’hui, nourrir demain</footer>
+<footer>Ngalam RIM AgroOvin · Élever aujourd’hui, nourrir demain</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
-<script src="../js/icones.js?v=20261227-131033"></script>
-<script src="../js/config.js?v=20261227-131033"></script>
-<script src="../js/photos.js?v=20261227-131033"></script>
+<script src="../js/icones.js?v=20261227-221703"></script>
+<script src="../js/config.js?v=20261227-221703"></script>
+<script src="../js/photos.js?v=20261227-221703"></script>
 <script>
 (function(){
  var AR=false;try{AR=localStorage.getItem('rimLang')==='ar'}catch(e){}
- var T=AR?{load:'جارٍ التحميل…',nf:'هذا الخروف غير متاح أو محجوز للزبناء. سجّلوا الدخول في التطبيق لرؤية كل الأغنام.',res:'احجزوا هذا الخروف',wa:'اكتبوا لنا على واتساب',sh:'مشاركة',back:'← كل الأغنام',reserved:'محجوز',kg:'كغ',ouv:'أوقية',copied:'تم نسخ الرابط'}:{load:'Chargement…',nf:'Ce mouton n’est plus disponible ou il est réservé aux clients. Connectez-vous dans l’application pour voir tous les moutons.',res:'Réserver ce mouton',wa:'Écrire sur WhatsApp',sh:'Partager',back:'← Voir tous les moutons',reserved:'Déjà réservé',kg:'kg',ouv:'MRU',copied:'Lien copié'};
+ var T=AR?{load:'جارٍ التحميل…',nf:'هذا الحيوان غير متاح أو محجوز للزبناء. سجّلوا الدخول في التطبيق لرؤية كل الحيوانات.',res:'احجزوا هذا الحيوان',wa:'اكتبوا لنا على واتساب',sh:'مشاركة',back:'← كل الحيوانات',reserved:'محجوز',kg:'كغ',ouv:'أوقية',copied:'تم نسخ الرابط'}:{load:'Chargement…',nf:'Ce animal n’est plus disponible ou il est réservé aux clients. Connectez-vous dans l’application pour voir tous les animaux.',res:'Réserver ce animal',wa:'Écrire sur WhatsApp',sh:'Partager',back:'← Voir tous les animaux',reserved:'Déjà réservé',kg:'kg',ouv:'MRU',copied:'Lien copié'};
  if(AR){document.documentElement.lang='ar';document.documentElement.dir='rtl'}
  document.getElementById('back').textContent=T.back;
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})};
@@ -44,16 +44,16 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
    var PH=await RIMPhoto.cols(db);
    var r=await db.from('rim_catalogue_public').select('id,animal_code,breed,sex,current_weight,public_price,photo_url,public_description,reserved'+PH).eq('animal_code',code).limit(1);
    var a=r.data&&r.data[0];if(!a)throw 0;
-   document.title=(a.breed||'Mouton')+' '+a.animal_code+' · RIM AgroOvin';
+   document.title=(a.breed||'Animal')+' '+a.animal_code+' · RIM AgroOvin';
    var n=String(window.RIM_CONFIG.whatsapp||'').replace(/\D/g,'');
    var url=location.href;
-   var txt=(AR?'خروف ':'Mouton ')+a.animal_code+(a.breed?' ('+a.breed+')':'')+' — RIM AgroOvin';
-   var h='<h1>'+esc(a.breed||'Mouton')+' · '+esc(a.animal_code)+'</h1>'+RIMPhoto.gallery(a,'Mouton '+a.animal_code,'')
+   var txt=(AR?'حيوان ':'Animal ')+a.animal_code+(a.breed?' ('+a.breed+')':'')+' — RIM AgroOvin';
+   var h='<h1>'+esc(a.breed||'Animal')+' · '+esc(a.animal_code)+'</h1>'+RIMPhoto.gallery(a,'Animal '+a.animal_code,'')
     +'<p class="price">'+Number(a.public_price||0).toLocaleString('fr-FR',{maximumFractionDigits:0})+' '+T.ouv+'</p>'
     +'<p class="meta">'+[a.sex,a.current_weight?a.current_weight+' '+T.kg:''].filter(Boolean).map(esc).join(' · ')+(a.reserved?' · <b>'+T.reserved+'</b>':'')+'</p>'
     +(a.public_description?'<p>'+esc(a.public_description)+'</p>':'')
     +'<div class="acts"><a class="main" href="../index.html?mouton='+encodeURIComponent(a.animal_code)+'#sheep">'+T.res+'</a>'
-    +(n?'<a href="https://wa.me/'+n+'?text='+encodeURIComponent((AR?'مرحباً، أنا مهتم بالخروف ':'Bonjour RIM AgroOvin, je suis intéressé par le mouton ')+a.animal_code+'.')+'">'+T.wa+'</a>':'')
+    +(n?'<a href="https://wa.me/'+n+'?text='+encodeURIComponent((AR?'مرحباً، أنا مهتم بالحيوان ':'Bonjour RIM AgroOvin, je suis intéressé par l’animal ')+a.animal_code+'.')+'">'+T.wa+'</a>':'')
     +'<button type="button" id="sh">'+T.sh+'</button></div>';
    box.innerHTML=h;
    document.getElementById('sh').onclick=function(){

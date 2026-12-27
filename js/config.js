@@ -1,4 +1,4 @@
-// Configuration publique de RIM AgroOvin Connect.
+// Configuration publique de Ngalam RIM AgroOvin.
 // La clé « publishable » est faite pour être visible dans le navigateur : la protection des données
 // repose sur les règles de sécurité de la base (dossier sql). NE JAMAIS mettre ici une clé
 // « service_role » ou « secret ».

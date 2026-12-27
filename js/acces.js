@@ -12,13 +12,13 @@
   return 'https://wa.me/'+w+'?text='+encodeURIComponent(t)}
  /* Explication affichée à quelqu'un qui n'a pas (ou plus) accès */
  function ruleText(a){if(!a)return '';const n=a.min_purchases,k=a.purchases||0;
-  if(a.mode==='purchases')return `Pour accéder aux moutons réservés aux clients, il faut avoir terminé ${n} achat${s(n)}. Vous en avez ${k}${k<n?` : il vous en manque ${n-k}`:''}.`;
-  if(a.mode==='subscription')return `Pour accéder aux moutons réservés aux clients, il faut ${directTxt(a)}.`;
+  if(a.mode==='purchases')return `Pour accéder aux animaux réservés aux clients, il faut avoir terminé ${n} achat${s(n)}. Vous en avez ${k}${k<n?` : il vous en manque ${n-k}`:''}.`;
+  if(a.mode==='subscription')return `Pour accéder aux animaux réservés aux clients, il faut ${directTxt(a)}.`;
   if(a.mode==='linked'){
-   if(a.via_purchases&&!a.conditional_active)return `Votre période « client sous réserve » est terminée. Pour retrouver l’accès aux moutons réservés aux clients, choisissez votre formule dans « Mon abonnement » (${dueTxt(a)}), payez et envoyez votre capture : RIM AgroOvin la valide.`;
+   if(a.via_purchases&&!a.conditional_active)return `Votre période « client sous réserve » est terminée. Pour retrouver l’accès aux animaux réservés aux clients, choisissez votre formule dans « Mon abonnement » (${dueTxt(a)}), payez et envoyez votre capture : RIM AgroOvin la valide.`;
    const after=a.price_after_purchases!=null?` (abonnement à ${mru(a.price_after_purchases)} par mois, ou ${mru(yearOf(a.price_after_purchases,a.annual_discount_percent))} par an)`:'';
    return `Deux façons de devenir client : 1) vous abonner maintenant, avec ${directTxt(a)} ; 2) terminer ${n} achat${s(n)} (vous en avez ${k}) : vous devenez alors automatiquement client sous réserve pendant ${a.grace_days} jours${after}, le temps de régler l’abonnement.`}
-  return `Pour accéder aux moutons réservés aux clients, il faut soit ${n} achat${s(n)} terminé${s(n)} (vous en avez ${k}), soit ${directTxt(a)}.`}
+  return `Pour accéder aux animaux réservés aux clients, il faut soit ${n} achat${s(n)} terminé${s(n)} (vous en avez ${k}), soit ${directTxt(a)}.`}
  /* Message affiché à un client « sous réserve » (accès accordé, abonnement à régler) */
  function banner(a){if(!a||!a.conditional_active||a.has_subscription)return '';
   return `Vous êtes client sous réserve jusqu’au ${day(a.conditional_until)}. Pour garder l’accès après cette date, choisissez votre formule dans « Mon abonnement » (${dueTxt(a)}), payez et envoyez votre capture : RIM AgroOvin la valide.`}

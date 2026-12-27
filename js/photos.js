@@ -20,7 +20,7 @@ window.RIMPhoto=(function(){
  }
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const list=a=>Array.isArray(a.photos)&&a.photos.length?a.photos.filter(Boolean):(a.photo_url?[a.photo_url]:[]);
- /* Galerie d'un mouton : grande photo + petites vignettes ; un clic ouvre la visionneuse sur toutes les photos */
+ /* Galerie d’un animal : grande photo + petites vignettes ; un clic ouvre la visionneuse sur toutes les photos */
  function gallery(a,alt,ph){
   const l=list(a);if(!l.length)return ph||'';
   const th=l.slice(1,6).map(u=>`<img loading="lazy" decoding="async" src="${esc(u)}" alt="${esc(alt)}">`).join('');

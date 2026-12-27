@@ -1,4 +1,4 @@
-/* Notifications « nouveau mouton » : cloche + alertes du navigateur (tant que le site est ouvert).
+/* Notifications « nouveà l’animal » : cloche + alertes du navigateur (tant que le site est ouvert).
    Les droits sont contrôlés par la base : un visiteur ne reçoit que les annonces publiques,
    un client validé reçoit aussi les annonces réservées aux clients. */
 (function(){

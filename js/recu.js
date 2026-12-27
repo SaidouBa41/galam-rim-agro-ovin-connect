@@ -37,7 +37,7 @@
         '<table><thead><tr><th>Date</th><th>Paiement validé</th><th class="r">Montant</th></tr></thead><tbody>'+rows+'</tbody></table>'+
         '<table class="tot"><tbody><tr><td>Prix</td><td class="r">'+m(r.price_snapshot)+'</td></tr><tr><td>Total payé</td><td class="r">'+m(paid)+'</td></tr><tr class="b"><td>Reste à payer</td><td class="r">'+m(rest)+'</td></tr></tbody></table>'+
         '<div class="sig"><div>Signature du vendeur (RIM AgroOvin)</div><div>Signature du client</div></div>'+
-        '<div class="foot">Document établi à partir des données du site RIM AgroOvin Connect. Seuls les paiements validés sont comptés. À conserver.</div>'+
+        '<div class="foot">Document établi à partir des données du site Ngalam RIM AgroOvin. Seuls les paiements validés sont comptés. À conserver.</div>'+
         '</body></html>';
       var w=window.open('','_blank');
       if(!w){alert('Autorisez les fenêtres pop-up pour afficher le reçu.');return}

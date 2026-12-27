@@ -1,4 +1,4 @@
-/* « Je cherche un mouton » : alertes personnalisées (race, sexe, prix maximum). Nécessite le script SQL 26. */
+/* « Je cherche un animal » : alertes personnalisées (race, sexe, prix maximum). Nécessite le script SQL 26. */
 (function(){
  const db=supabaseClient,box=document.getElementById('sheepAlerts');if(!box)return;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,8 +15,8 @@
  function draw(rows){
   const keep=box.querySelector('details')?.open;
   const li=rows.map(a=>`<li style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #e1e9e3"><span>${[a.breed?`<b>${esc(a.breed)}</b>`:'',a.sex?`<span>${esc(a.sex)}</span>`:'',a.max_price?`<span>Prix max : ${fmt(a.max_price)} MRU</span>`:''].filter(Boolean).join(' · ')}</span><button type="button" class="alt" style="flex:none;width:auto;min-width:0;padding:8px 12px;font-size:.85rem;margin:0" data-del="${esc(a.id)}">Supprimer</button></li>`).join('');
-  box.innerHTML=`<details${keep||rows.length?' open':''} class="card" style="margin:12px 0"><summary style="cursor:pointer;font-weight:700;color:var(--green)"><i data-ic="bell"></i>Je cherche un mouton</summary>
-  <p class="small">Dites-nous ce que vous cherchez : nous vous prévenons dès qu’un mouton correspondant est publié (email, et notification sur le téléphone si vous l’avez activée).</p>
+  box.innerHTML=`<details${keep||rows.length?' open':''} class="card" style="margin:12px 0"><summary style="cursor:pointer;font-weight:700;color:var(--green)"><i data-ic="bell"></i>Je cherche un animal</summary>
+  <p class="small">Dites-nous ce que vous cherchez : nous vous prévenons dès qu’un animal correspondant est publié (email, et notification sur le téléphone si vous l’avez activée).</p>
   <form id="alForm" style="display:grid;gap:8px"><label>Race (facultatif)</label><input id="alBreed" maxlength="40" placeholder="Ex. Sahélien">
   <label>Sexe</label><select id="alSex"><option value="">Peu importe</option><option value="Mâle">Mâle</option><option value="Femelle">Femelle</option></select>
   <label>Prix maximum en MRU (facultatif)</label><input id="alPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="Ex. 4000">

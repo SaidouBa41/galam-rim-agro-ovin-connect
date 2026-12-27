@@ -62,7 +62,7 @@ function renderLivestock(){
  livestockHistory.innerHTML=history.length?'<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Animal</th><th>Détail</th><th>Quantité / poids</th><th>Coût</th></tr></thead><tbody>'+history.map(x=>{let a=animals.find(a=>a.id===x.animal_id);return `<tr><td>${esc(x.record_date||'')}</td><td>${esc(x._kind)}</td><td>${esc(a?.animal_code||'—')}</td><td>${esc(x.description||x.feed_name||x.health_type||'')}</td><td>${x.weight_kg?x.weight_kg+' kg':x.quantity_kg?x.quantity_kg+' kg':'—'}</td><td>${fmt(x.cost||0)}</td></tr>`}).join('')+'</tbody></table></div>':'<div class="empty">Aucun suivi enregistré.</div>';
 }
 function audiencePayload(){const v=animalAudience.value;if(v==='public')return{catalog_audience:'public',clients_only_until:null};if(v==='clients')return{catalog_audience:'clients',clients_only_until:null};return{catalog_audience:'clients',clients_only_until:new Date(Date.now()+Number(v)*3600e3).toISOString()}}
-async function openToPublic(id){try{let {error}=await client.from('rim_livestock_animals').update({catalog_audience:'public',clients_only_until:null}).eq('id',id);if(error)throw error;await loadLivestock();livestockMsg.innerHTML='<div class="status">Mouton ouvert au public.</div>'}catch(e){livestockMsg.innerHTML='<div class="status err">'+esc(e.message)+'</div>'}}
+async function openToPublic(id){try{let {error}=await client.from('rim_livestock_animals').update({catalog_audience:'public',clients_only_until:null}).eq('id',id);if(error)throw error;await loadLivestock();livestockMsg.innerHTML='<div class="status">Animal ouvert au public.</div>'}catch(e){livestockMsg.innerHTML='<div class="status err">'+esc(e.message)+'</div>'}}
 function selectAnimal(id){recordAnimal.value=id;document.getElementById('livestockMsg').innerHTML='<div class="status">Animal sélectionné pour le suivi.</div>';}
 async function createLot(){try{let name=prompt('Nom du nouveau lot (ex. Lot Novembre 2026) :');if(!name||!name.trim())return;let {data:{user}}=await client.auth.getUser();let {error}=await client.from('rim_livestock_lots').insert({created_by:user.id,lot_name:name.trim()});if(error)throw error;await loadLivestock();livestockMsg.innerHTML='<div class="status">Lot créé.</div>'}catch(e){livestockMsg.innerHTML='<div class="status err">'+esc(e.message)+'</div>'}}
 animalForm.onsubmit=async e=>{e.preventDefault();try{let {data:{user}}=await client.auth.getUser();let photos=await uploadAnimalPhotos(user,animalCode.value.trim(),[...animalPhoto.files]);let photoUrl=photos[0]||null;let payload={created_by:user.id,animal_code:animalCode.value.trim(),sex:animalSex.value,breed:animalBreed.value.trim()||null,lot_id:animalLot.value||null,purchase_date:animalPurchaseDate.value,purchase_price:Number(animalPurchasePrice.value),initial_weight:animalInitialWeight.value?Number(animalInitialWeight.value):null,current_weight:animalCurrentWeight.value?Number(animalCurrentWeight.value):null,public_price:animalPublicPrice.value?Number(animalPublicPrice.value):null,catalog_visible:animalCatalog.value==='true',...audiencePayload(),public_description:animalPublicDescription.value.trim()||null,photo_url:photoUrl,photos,notes:animalNotes.value.trim()||null};let {error}=await client.from('rim_livestock_animals').insert(payload);if(error&&/photos/.test(error.message||'')){delete payload.photos;({error}=await client.from('rim_livestock_animals').insert(payload))}if(error)throw error;animalForm.reset();animalPurchaseDate.value=new Date().toISOString().slice(0,10);await loadLivestock();livestockMsg.innerHTML='<div class="status">Animal enregistré avec ses paramètres catalogue.</div>'}catch(e){livestockMsg.innerHTML='<div class="status err">'+esc(e.message)+'</div>'}};
@@ -223,9 +223,9 @@ document.querySelectorAll('.rail-b[data-mod]').forEach(b=>b.addEventListener('cl
 /* Reprise automatique de la session (plus besoin de se reconnecter à chaque visite) */
 window.addEventListener('load',()=>{try{start().catch(()=>{})}catch(e){}});
 
-/* ---- Photos (envoi groupé, compressées) et modification d'un mouton ---- */
+/* ---- Photos (envoi groupé, compressées) et modification d’un animal ---- */
 async function uploadAnimalPhotos(user,code,files){
- if(files.length>6)throw Error('6 photos maximum par mouton.');
+ if(files.length>6)throw Error('6 photos maximum par animal.');
  const urls=[];let n=0;
  for(let f of files){
   if(!f.type.startsWith('image/'))throw Error('Choisissez des images.');
@@ -263,5 +263,5 @@ animalEditForm.onsubmit=async e=>{e.preventDefault();try{
  let {error}=await client.from('rim_livestock_animals').update(payload).eq('id',aeId);
  if(error&&/photos/.test(error.message||'')){if(photos.length>1)throw Error("Pour enregistrer plusieurs photos, exécutez d'abord le script SQL 12.");delete payload.photos;({error}=await client.from('rim_livestock_animals').update(payload).eq('id',aeId))}
  if(error)throw error;
- closeAnimalEdit();await loadLivestock();livestockMsg.innerHTML='<div class="status">Mouton modifié.</div>';
+ closeAnimalEdit();await loadLivestock();livestockMsg.innerHTML='<div class="status">Animal modifié.</div>';
 }catch(err){aeMsg.innerHTML='<div class="status err">'+esc(err.message)+'</div>'}};

@@ -18,7 +18,7 @@
       (vi?card('Visiteurs ('+r.days+' j)',n(vi.visiteurs_periode),n(vi.visiteurs_aujourdhui)+' aujourd’hui · '+n(vi.pages_vues_periode)+' pages vues'):'')+
       card('Membres',n(m.total),'+'+n(m.nouveaux)+' sur '+r.days+' jours')+
       card('Clients validés',n(c.valides),n(c.en_attente)+' en attente')+
-      card('Moutons au catalogue',n(s.au_catalogue),n(s.en_elevage)+' en élevage · '+n(s.vendus)+' vendus')+
+      card('Animaux au catalogue',n(s.au_catalogue),n(s.en_elevage)+' en élevage · '+n(s.vendus)+' vendus')+
       card('Réservations ('+r.days+' j)',n(v.periode),n(v.en_cours)+' en cours')+
       card('Ventes ('+r.days+' j)',n(v.ventes_mru_periode)+' MRU','Total : '+n(v.ventes_mru_total)+' MRU')+
       card('Réservations terminées',n(v.terminees),n(v.annulees)+' annulées ou refusées')+

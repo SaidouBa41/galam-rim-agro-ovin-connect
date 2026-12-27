@@ -47,7 +47,7 @@
   const x=await c.db.rpc('rim_review_admin_list');
   if(x.error){box.innerHTML='<p class="muted">Avis clients : lancez d’abord le script SQL 33 dans Supabase.</p>';return}
   const rows=Array.isArray(x.data)?x.data:[];const lab={pending:'À valider',approved:'Publié',rejected:'Refusé'};
-  box.innerHTML=`<h3 style="margin:0 0 6px">Avis clients</h3>`+(rows.length?rows.map(r=>`<div style="padding:8px 0;border-top:1px solid #e1e9e3">${stars(r.rating)} <b>${esc(r.who)}</b> · Mouton ${esc(r.animal_code)} <span class="pill">${lab[r.status]||esc(r.status)}</span><p style="margin:4px 0">${esc(r.comment)}</p>
+  box.innerHTML=`<h3 style="margin:0 0 6px">Avis clients</h3>`+(rows.length?rows.map(r=>`<div style="padding:8px 0;border-top:1px solid #e1e9e3">${stars(r.rating)} <b>${esc(r.who)}</b> · Animal ${esc(r.animal_code)} <span class="pill">${lab[r.status]||esc(r.status)}</span><p style="margin:4px 0">${esc(r.comment)}</p>
    ${r.status!=='approved'?`<button data-ok="${r.id}">Publier</button> `:''}${r.status!=='rejected'?`<button class="red" data-no="${r.id}">Refuser</button> `:''}</div>`).join(''):'<p class="muted">Aucun avis pour le moment.</p>');
   box.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{const y=await c.db.rpc('rim_review_decide',{p_id:b.dataset.ok,p_approve:true,p_note:null});if(y.error)c.msg(y.error.message,true);else{c.msg('Avis publié.');renderAdmin(c)}});
   box.querySelectorAll('[data-no]').forEach(b=>b.onclick=async()=>{const n=prompt('Motif du refus (le client le verra) :','Avis non conforme');if(n===null)return;const y=await c.db.rpc('rim_review_decide',{p_id:b.dataset.no,p_approve:false,p_note:n});if(y.error)c.msg(y.error.message,true);else{c.msg('Avis refusé.');renderAdmin(c)}});
