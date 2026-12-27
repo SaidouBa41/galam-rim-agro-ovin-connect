@@ -409,3 +409,5 @@ footer{border-top:2px solid #e6d6ab;color:#6a6a58}
 .subplan input[type=radio]{width:auto;display:inline-block;margin:0 6px 0 0;vertical-align:middle}
 
 .verified-tag{display:inline-flex;align-items:center;gap:2px;margin-inline-start:8px;background:#e6f3ea;color:#176b42;border:1px solid #b9d9c4;font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:999px}
+
+.reviews-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.review-card{background:#fff;border:1px solid #e1e9e3;border-radius:14px;padding:12px 14px}.review-card p{margin:6px 0;font-style:italic}.review-card small{color:#5b6b61}
